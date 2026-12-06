@@ -13,7 +13,7 @@ import formulas
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CHECKS = [
-    ("labs/02-mosca-calculator/mosca_calculator.xlsx", "CALCULATOR", {
+    ("labs/06-mosca-calculator/mosca_calculator.xlsx", "CALCULATOR", {
         2: ["RED", "RED", "RED"],        # patient records: x=20, y=5
         3: ["GREEN", "GREEN", "GREEN"],  # marketing data: x=1, y=2
         4: ["", "", ""],                 # blank row stays blank

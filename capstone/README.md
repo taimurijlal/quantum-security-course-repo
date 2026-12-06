@@ -6,8 +6,8 @@ Bring your lab results together into a five-part pack you could hand to your CIS
 
 | Part | What | Minimum | Built from | File |
 |---|---|---|---|---|
-| 1 | Crypto inventory | 10+ systems | Labs 1, 4, 5, 6 | `quantum_readiness_pack.xlsx` → *1 Crypto inventory* (or `templates/1_crypto_inventory.csv`) |
-| 2 | Mosca assessment | 5+ data types × 3 scenarios | Lab 2 | *2 Mosca assessment* (or `templates/2_mosca_assessment.csv`) |
+| 1 | Crypto inventory | 10+ systems | Labs 1, 2, 4, 5 | `quantum_readiness_pack.xlsx` → *1 Crypto inventory* (or `templates/1_crypto_inventory.csv`) |
+| 2 | Mosca assessment | 5+ data types × 3 scenarios | Lab 6 | *2 Mosca assessment* (or `templates/2_mosca_assessment.csv`) |
 | 3 | P-256 CA findings | Every public site you own | Lab 4 | *3 P-256 CA findings* (or `templates/3_p256_ca_findings.csv`) |
 | 4 | Board briefing | One page | Lab 3 | [`templates/4_board_briefing.md`](templates/4_board_briefing.md) |
 | 5 | 3-year migration roadmap | Owners, vendors, milestones, budget | All labs | *5 Roadmap* (or `templates/5_roadmap.csv`) and [`templates/5_roadmap_narrative.md`](templates/5_roadmap_narrative.md) |

@@ -24,7 +24,7 @@
 
 | # | NSA action | What exactly we will do | Owner | Due |
 |---|---|---|---|---|
-| 1 | A – Inventory | Build a crypto inventory of our 20 most critical systems: protocols, certificates, key types, firmware signing (using the Lab 6 template). | Head of Security Architecture | 31 Jan 2027 |
+| 1 | A – Inventory | Build a crypto inventory of our 20 most critical systems: protocols, certificates, key types, firmware signing (using the Lab 5 template). | Head of Security Architecture | 31 Jan 2027 |
 | 2 | B – Firmware and roots of trust | List every medical device and network appliance whose firmware signing we can't change, and ask each manufacturer for its PQC plan. | Head of Biomedical Engineering | 28 Feb 2027 |
 | 3 | E – Crypto-agility | Add a PQC and crypto-agility clause to every new purchase over $50k, starting with contracts renewing in Q1. | Head of Procurement | 15 Jan 2027 |
 

@@ -2,7 +2,7 @@
 
 > Last verified: 6 December 2026 · Docker Desktop 29.10 / Docker Compose 5.8 on macOS (Apple silicon). The same images build on Linux x86-64 in GitHub Actions.
 
-You need this for Labs 4–6 and bonus labs B2–B4 only. Labs 1–3 and bonus labs B1 and B5 need just a web browser or a spreadsheet.
+You need this for Labs 2, 4 and 5 and bonus labs B2–B4 only. Labs 1, 3 and 6 and bonus labs B1 and B5 need just a web browser or a spreadsheet.
 
 ## 1. Install Docker
 
@@ -28,7 +28,7 @@ docker compose version
 With git:
 
 ```bash
-git clone https://github.com/taimurijlal/quantum-course-repo.git
+git clone https://github.com/taimurijlal/quantum-security-course-repo.git
 ```
 
 Or on the GitHub page click **Code → Download ZIP** and unzip it.
@@ -120,4 +120,4 @@ From the repository root:
 scripts/test_labs.sh
 ```
 
-It builds the environment, runs Labs 4–6 and bonus labs B2–B4 inside the toolbox, and checks 33 key results (for example `X25519MLKEM768`, `mldsa65`, `NIST CURVE: P-256` and `mlkem768x25519-sha256`).
+It builds the environment, runs Labs 2, 4 and 5 and bonus labs B2–B4 inside the toolbox, and checks 33 key results (for example `X25519MLKEM768`, `mldsa65`, `NIST CURVE: P-256` and `mlkem768x25519-sha256`).

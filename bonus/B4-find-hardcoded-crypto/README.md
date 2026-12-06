@@ -14,7 +14,7 @@ Scan a small, deliberately vulnerable sample app for quantum-vulnerable cryptogr
 
 ## Why this matters
 
-Network scans (Lab 6) only see what's on the wire. Much of the cryptography that needs replacing is **inside application code and configuration**: signing tokens, encrypting files, calling partner APIs. Finding it is what makes crypto-agility possible. This lab links to the course module *Developing A Quantum Risk Strategy → Discovery and Inventory*.
+Network scans (Lab 5) only see what's on the wire. Much of the cryptography that needs replacing is **inside application code and configuration**: signing tokens, encrypting files, calling partner APIs. Finding it is what makes crypto-agility possible. This lab links to the course module *Developing A Quantum Risk Strategy → Discovery and Inventory*.
 
 ## Before you start
 
@@ -66,7 +66,7 @@ Ran 6 rules on 5 files: 12 findings.
     sample-app/config/tls.conf
      ❱ config-p256-or-rsa
           Configuration mentions P-256 or RSA-2048. Check the certificate chain and key exchange (Labs 4 and
-          6).
+          5).
             3┆ ssl_ecdh_curve prime256v1;
             5┆ # The server certificate is RSA 2048
             6┆ ssl_certificate /etc/ssl/portal-rsa2048.crt;

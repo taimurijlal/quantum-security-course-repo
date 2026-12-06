@@ -12,16 +12,16 @@ These labs are written for security, risk and GRC professionals. **You don't nee
 
 ## The labs
 
-Six core labs, then the capstone. Each core lab feeds part of your Quantum Readiness Pack.
+Six core labs, then the capstone. The labs follow the order of the course: each one comes straight after the lecture it puts into practice, and each one feeds part of your Quantum Readiness Pack.
 
-| # | Lab | Track | Time | You'll need |
-|---|---|---|---|---|
-| 1 | [Is my connection post-quantum?](labs/01-browser-pq-check/README.md) | No code | 10 min | Chrome, Edge or Firefox |
-| 2 | [Mosca risk calculator](labs/02-mosca-calculator/README.md) | No code | 30 min | Excel or Google Sheets |
-| 3 | [Tabletop: the December 2026 NSA advisory](labs/03-nsa-advisory-tabletop/README.md) | No code | 45 min | Nothing but a pen |
-| 4 | [Find P-256 CA certificates](labs/04-find-p256-ca-certificates/README.md) | Command line | 15 min | Lab environment |
-| 5 | [Is this connection quantum-safe? (TLS and SSH)](labs/05-quantum-safe-connections/README.md) | Command line | 20 min | Lab environment |
-| 6 | [Mini crypto inventory](labs/06-mini-crypto-inventory/README.md) | Command line | 30 min | Lab environment |
+| # | Lab | Do it after the lecture | Track | Time | You'll need |
+|---|---|---|---|---|---|
+| 1 | [Is my connection post-quantum?](labs/01-browser-pq-check/README.md) | Hybrid In Practice: X25519MLKEM768 | No code | 10 min | Chrome, Edge or Firefox |
+| 2 | [Is this connection quantum-safe? (TLS and SSH)](labs/02-quantum-safe-connections/README.md) | Hybrid In Practice: X25519MLKEM768 | Command line | 20 min | Lab environment |
+| 3 | [Tabletop: the December 2026 NSA advisory](labs/03-nsa-advisory-tabletop/README.md) | The Week Everything Accelerated | No code | 45 min | Nothing but a pen |
+| 4 | [Find P-256 CA certificates](labs/04-find-p256-ca-certificates/README.md) | Deadlines Hitting In 2027 | Command line | 15 min | Lab environment |
+| 5 | [Mini crypto inventory](labs/05-mini-crypto-inventory/README.md) | Developing A Quantum Risk Strategy → Discovery and Inventory | Command line | 30 min | Lab environment |
+| 6 | [Mosca risk calculator](labs/06-mosca-calculator/README.md) | Developing A Quantum Risk Strategy → Quantum Risk Assessment | No code | 30 min | Excel or Google Sheets |
 
 Then put it all together in the **[capstone: your Quantum Readiness Pack](capstone/README.md)**.
 
@@ -39,12 +39,12 @@ For learners who want to go further. None of them is needed for the capstone.
 
 ## How to start
 
-- **Labs 1–3** (and bonus labs B1 and B5): just open the lab and follow it. Nothing to install.
-- **Labs 4–6** (and bonus labs B2–B4): set up the lab environment once (about 10 minutes), following **[SETUP.md](SETUP.md)**. In short:
+- **Labs 1, 3 and 6** (and bonus labs B1 and B5): just open the lab and follow it. Nothing to install.
+- **Labs 2, 4 and 5** (and bonus labs B2–B4): set up the lab environment once (about 10 minutes), following **[SETUP.md](SETUP.md)**. In short:
 
   ```bash
-  git clone https://github.com/taimurijlal/quantum-course-repo.git
-  cd quantum-course-repo/environment
+  git clone https://github.com/taimurijlal/quantum-security-course-repo.git
+  cd quantum-security-course-repo/environment
   docker compose up -d --build
   docker compose exec toolbox verify.sh
   docker compose exec toolbox bash
@@ -80,8 +80,8 @@ scripts/          test_labs.sh (end-to-end test), spreadsheet build and check sc
 
 ## For maintainers
 
-- `scripts/test_labs.sh` builds the environment and runs Labs 4–6 and bonus labs B2–B4, checking 33 key results. It runs in GitHub Actions on every push and weekly.
-- `scripts/build_spreadsheets.py` regenerates the Lab 2 and capstone spreadsheets. `scripts/check_spreadsheets.py` recalculates their formulas with an independent engine.
+- `scripts/test_labs.sh` builds the environment and runs Labs 2, 4 and 5 and bonus labs B2–B4, checking 33 key results. It runs in GitHub Actions on every push and weekly.
+- `scripts/build_spreadsheets.py` regenerates the Lab 6 and capstone spreadsheets. `scripts/check_spreadsheets.py` recalculates their formulas with an independent engine.
 - Versions are pinned: the base image by digest, Debian packages via snapshot.debian.org (`SNAPSHOT=20261205T000000Z`), and Python packages in `environment/requirements-toolbox.txt`. To update, change the pins, run `scripts/test_labs.sh`, re-capture any output that changed, and update the "Last verified" dates.
 
 ## Licence

@@ -87,7 +87,7 @@ KEM ciphertext bytes:        1568
 
 ## What it means
 
-- The **1,184-byte public key** is the ML-KEM-768 half of the 1,216-byte browser key share you saw in Lab 5. The other 32 bytes are X25519.
+- The **1,184-byte public key** is the ML-KEM-768 half of the 1,216-byte browser key share you saw in Lab 2. The other 32 bytes are X25519.
 - The **1,088-byte ciphertext** is what you'd store next to the encrypted data, or send over the network.
 - A tampered ciphertext doesn't cause an error. ML-KEM quietly returns a different, unrelated secret ("implicit rejection"). The AES-GCM step then fails to decrypt, which is how you'd detect it.
 - In a real system you'd also run the shared secret through a key-derivation function (HKDF) and store the nonce with the wrapped key. Hybrid designs combine ML-KEM with X25519, as TLS does.

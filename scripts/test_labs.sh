@@ -34,6 +34,27 @@ trap 'rm -rf "$W"' EXIT
 echo "-- verify.sh"
 out=$(verify.sh 2>&1); check "verify.sh passes" "ALL CHECKS PASSED" "$out"
 
+echo "-- Lab 2 part A: post-quantum TLS"
+cd "$W"
+out=$(openssl s_client -connect tls-pq:443 -CAfile /lab-certs/lab-roots.crt </dev/null 2>&1)
+check "tls-pq peer signature mldsa65" "Peer signature type: mldsa65" "$out"
+check "tls-pq negotiates X25519MLKEM768" "Negotiated TLS1.3 group: X25519MLKEM768" "$out"
+check "tls-pq verifies" "Verify return code: 0 (ok)" "$out"
+out=$(openssl s_client -connect tls-legacy:443 -CAfile /lab-certs/lab-roots.crt </dev/null 2>&1)
+check "legacy uses classical X25519" "Peer Temp Key: X25519" "$out"
+check "legacy signature ecdsa_secp256r1_sha256" "Peer signature type: ecdsa_secp256r1_sha256" "$out"
+out=$(openssl s_client -connect tls-pq:443 -groups X25519MLKEM768 -CAfile /lab-certs/lab-roots.crt -trace </dev/null 2>/dev/null | grep -A2 "extension_type=key_share")
+check "client key share 1216 bytes" "len=1216" "$out"
+out=$(openssl s_client -connect tls-legacy:443 -groups X25519 -trace </dev/null 2>/dev/null | grep -A2 "extension_type=key_share")
+check "classical key share 32 bytes" "len=32" "$out"
+
+echo "-- Lab 2 part B: SSH"
+out=$(ssh -Q kex | grep -iE "mlkem|sntrup"); check "client offers mlkem768x25519-sha256" "mlkem768x25519-sha256" "$out"
+out=$(ssh -v student@ssh-pq exit </dev/null 2>&1 | grep "kex: algorithm"); check "ssh-pq negotiates mlkem768x25519-sha256" "kex: algorithm: mlkem768x25519-sha256" "$out"
+out=$(ssh -v student@ssh-legacy exit </dev/null 2>&1 | grep -iE "kex: algorithm|post-quantum")
+check "ssh-legacy negotiates curve25519-sha256" "kex: algorithm: curve25519-sha256" "$out"
+check "client warns about non-PQ kex" "not using a post-quantum key exchange" "$out"
+
 echo "-- Lab 4: find P-256 CA certificates"
 for t in tls-legacy tls-good; do
   mkdir -p "$W/lab04/$t" && cd "$W/lab04/$t"
@@ -54,28 +75,7 @@ done
 out=$(openssl x509 -in /lab-certs/p384-root.crt -noout -subject -text | grep -E "NIST CURVE")
 check "lab root is P-384" "NIST CURVE: P-384" "$out"
 
-echo "-- Lab 5 part A: post-quantum TLS"
-cd "$W"
-out=$(openssl s_client -connect tls-pq:443 -CAfile /lab-certs/lab-roots.crt </dev/null 2>&1)
-check "tls-pq peer signature mldsa65" "Peer signature type: mldsa65" "$out"
-check "tls-pq negotiates X25519MLKEM768" "Negotiated TLS1.3 group: X25519MLKEM768" "$out"
-check "tls-pq verifies" "Verify return code: 0 (ok)" "$out"
-out=$(openssl s_client -connect tls-legacy:443 -CAfile /lab-certs/lab-roots.crt </dev/null 2>&1)
-check "legacy uses classical X25519" "Peer Temp Key: X25519" "$out"
-check "legacy signature ecdsa_secp256r1_sha256" "Peer signature type: ecdsa_secp256r1_sha256" "$out"
-out=$(openssl s_client -connect tls-pq:443 -groups X25519MLKEM768 -CAfile /lab-certs/lab-roots.crt -trace </dev/null 2>/dev/null | grep -A2 "extension_type=key_share")
-check "client key share 1216 bytes" "len=1216" "$out"
-out=$(openssl s_client -connect tls-legacy:443 -groups X25519 -trace </dev/null 2>/dev/null | grep -A2 "extension_type=key_share")
-check "classical key share 32 bytes" "len=32" "$out"
-
-echo "-- Lab 5 part B: SSH"
-out=$(ssh -Q kex | grep -iE "mlkem|sntrup"); check "client offers mlkem768x25519-sha256" "mlkem768x25519-sha256" "$out"
-out=$(ssh -v student@ssh-pq exit </dev/null 2>&1 | grep "kex: algorithm"); check "ssh-pq negotiates mlkem768x25519-sha256" "kex: algorithm: mlkem768x25519-sha256" "$out"
-out=$(ssh -v student@ssh-legacy exit </dev/null 2>&1 | grep -iE "kex: algorithm|post-quantum")
-check "ssh-legacy negotiates curve25519-sha256" "kex: algorithm: curve25519-sha256" "$out"
-check "client warns about non-PQ kex" "not using a post-quantum key exchange" "$out"
-
-echo "-- Lab 6: mini crypto inventory"
+echo "-- Lab 5: mini crypto inventory"
 out=$(testssl --quiet --color 0 -f tls-pq:443 2>&1); check "testssl: tls-pq offers X25519MLKEM768" "KEMs offered                 X25519MLKEM768" "$out"
 out=$(testssl --quiet --color 0 -f tls-legacy:443 2>&1)
 check "testssl: tls-legacy curves listed" "Elliptic curves offered:     prime256v1 secp384r1 X25519" "$out"

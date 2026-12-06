@@ -1,4 +1,4 @@
-# Lab 6 – Mini crypto inventory
+# Lab 5 – Mini crypto inventory
 
 > Last verified: 6 December 2026 · Tested with testssl.sh 3.2.1 and nmap 7.95 (OpenSSL 3.5.10) in the lab toolbox
 
@@ -21,7 +21,7 @@ Scan the practice servers, record what cryptography they use in a simple **crypt
 ```bash
 cd environment
 docker compose exec toolbox bash
-mkdir -p ~/work/lab06 && cd ~/work/lab06
+mkdir -p ~/work/lab05 && cd ~/work/lab05
 ```
 
 Files in this folder:
@@ -59,13 +59,13 @@ So this lab uses **testssl.sh** for key exchange. nmap is still useful for findi
    testssl --quiet --color 0 -f tls-good:443
    ```
    Each scan takes about 10 seconds. To see only the key lines, add `| grep -E "KEMs offered|Elliptic curves offered|sig_algs offered"`.
-4. Check the SSH servers (from Lab 5):
+4. Check the SSH servers (from Lab 2):
    ```bash
    for h in ssh-pq ssh-legacy; do echo "$h:"; ssh -v student@$h exit 2>&1 | grep -E "kex: algorithm|Remote protocol"; done
    ```
 5. Copy `cbom_template.csv` to your work folder and add one row per finding. Compare yours with `cbom_example.csv`:
    ```bash
-   cp ~/labs/06-mini-crypto-inventory/cbom_template.csv ~/work/lab06/my_cbom.csv
+   cp ~/labs/05-mini-crypto-inventory/cbom_template.csv ~/work/lab05/my_cbom.csv
    ```
    `~/work` is the `environment/work` folder on your computer, so you can open `my_cbom.csv` in Excel or Google Sheets.
 
@@ -182,4 +182,9 @@ The JSON was validated with `cyclonedx-python-lib` 11.14.0 against the official 
 
 ## For your capstone
 
-Your 5 findings and your CBOM rows go into **1 Crypto inventory**. Aim for 10+ systems across Labs 1, 4, 5 and 6.
+Your 5 findings and your CBOM rows go into **1 Crypto inventory**. Aim for 10+ systems across Labs 1, 2, 4 and 5.
+
+## Where this fits
+
+- **Builds on:** the lecture *Developing A Quantum Risk Strategy → Discovery and Inventory*. Your findings from Labs 1, 2 and 4 become the first rows of your inventory.
+- **Next:** [Lab 6](../06-mosca-calculator/README.md). An inventory tells you *where* quantum-vulnerable cryptography is. Next you decide *which data is at risk first*, using Mosca's inequality.

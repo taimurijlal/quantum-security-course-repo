@@ -1,4 +1,4 @@
-# Lab 5 – Is this connection quantum-safe? (TLS and SSH)
+# Lab 2 – Is this connection quantum-safe? (TLS and SSH)
 
 > Last verified: 6 December 2026 · Tested with OpenSSL 3.5.10 and OpenSSH client 10.6p2 (toolbox) against the lab's practice servers
 
@@ -199,3 +199,8 @@ For each TLS or SSH service you're authorised to check, add a row to **1 Crypto 
 - **SSH:** record the negotiated key exchange and the server version (`ssh -v` prints it as `Remote protocol version … software version OpenSSH_…`), and mark quantum-vulnerable *Yes* or *No*.
 
 Want to make your own post-quantum key and certificate? Try [Bonus lab B2](../../bonus/B2-pq-key-and-certificate/README.md).
+
+## Where this fits
+
+- **Builds on:** [Lab 1](../01-browser-pq-check/README.md), where you saw `X25519MLKEM768` in the browser. Here you read the same handshake from the command line and find a connection that isn't post-quantum.
+- **Next:** [Lab 3](../03-nsa-advisory-tabletop/README.md). You can now tell a quantum-safe connection from one that isn't. Next: what should an organisation do when a warning like the December 2026 NSA advisory lands?

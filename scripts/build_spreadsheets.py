@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the spreadsheet templates used in Lab 2 and the capstone.
+"""Build the spreadsheet templates used in Lab 6 and the capstone.
 
 Run from the repository root:
     pip install openpyxl==3.1.5
     python3 scripts/build_spreadsheets.py
 
 It writes:
-    labs/02-mosca-calculator/mosca_calculator.xlsx  (+ .csv)
+    labs/06-mosca-calculator/mosca_calculator.xlsx  (+ .csv)
     capstone/quantum_readiness_pack.xlsx            (blank templates, + CSVs)
     capstone/example/quantum_readiness_pack_example.xlsx (filled-in example, + CSVs)
 """
@@ -132,7 +132,7 @@ def add_mosca_help(wb):
 
 
 def build_mosca():
-    out = os.path.join(ROOT, "labs", "02-mosca-calculator")
+    out = os.path.join(ROOT, "labs", "06-mosca-calculator")
     wb = Workbook()
     ws = wb.active
     ws.title = "Calculator"
@@ -235,7 +235,7 @@ def build_capstone(example):
 
 # Fictional company: Larkspur Health (a made-up, mid-sized private clinic group).
 EXAMPLE_INVENTORY = [
-    ("INV-01", "Patient portal (portal.larkspur.example)", "Digital Services", "1, 4, 6", "protocol",
+    ("INV-01", "Patient portal (portal.larkspur.example)", "Digital Services", "1, 4, 5", "protocol",
      "ECDHE / ECDSA", "X25519; P-256 leaf", "TLS 1.3", "X25519MLKEM768", "Partly",
      "Patient records, appointments", "CDN vendor", "Key exchange is hybrid PQ (Lab 1). Certificate is classical."),
     ("INV-02", "Portal certificate chain", "Digital Services", "4", "certificate",
@@ -244,22 +244,22 @@ EXAMPLE_INVENTORY = [
     ("INV-03", "Staff email (SaaS)", "IT Operations", "1", "protocol", "ECDHE / RSA",
      "X25519; RSA-2048 leaf", "TLS 1.3", "X25519MLKEM768", "Partly", "Internal email", "Email SaaS",
      "Ask vendor for PQ certificate roadmap."),
-    ("INV-04", "Billing system API", "Finance IT", "6", "protocol", "ECDHE / RSA", "P-256; RSA-2048",
+    ("INV-04", "Billing system API", "Finance IT", "5", "protocol", "ECDHE / RSA", "P-256; RSA-2048",
      "TLS 1.2", "secp256r1", "Yes", "Billing and insurance", "In-house", "TLS 1.2 only: no PQ option. Upgrade to TLS 1.3."),
-    ("INV-05", "Admin SSH to Linux servers", "IT Operations", "5", "protocol", "ML-KEM + X25519",
+    ("INV-05", "Admin SSH to Linux servers", "IT Operations", "2", "protocol", "ML-KEM + X25519",
      "mlkem768x25519-sha256", "SSH-2 (OpenSSH 10.0)", "mlkem768x25519-sha256", "Partly",
      "Server administration", "In-house", "PQ key exchange; host and user keys still Ed25519."),
-    ("INV-06", "Legacy lab-results SSH gateway", "Lab Systems", "5", "protocol", "ECDH",
+    ("INV-06", "Legacy lab-results SSH gateway", "Lab Systems", "2", "protocol", "ECDH",
      "curve25519-sha256", "SSH-2 (OpenSSH 8.4)", "curve25519-sha256", "Yes", "Lab results feed",
      "Lab equipment vendor", "Not PQ. Vendor firmware controls the SSH version."),
-    ("INV-07", "Site-to-site VPN", "Network", "6", "protocol", "IKEv2 DH group 19", "P-256",
+    ("INV-07", "Site-to-site VPN", "Network", "5", "protocol", "IKEv2 DH group 19", "P-256",
      "IKEv2", "ECP-256", "Yes", "All inter-site traffic", "Firewall vendor", "Ask vendor for ML-KEM (RFC 9370) support."),
-    ("INV-08", "Backup encryption", "IT Operations", "6", "key", "AES-256-GCM, RSA-3072 key wrap",
+    ("INV-08", "Backup encryption", "IT Operations", "5", "key", "AES-256-GCM, RSA-3072 key wrap",
      "AES-256; RSA-3072", "n/a", "n/a", "Partly", "All backups (20+ years)", "Backup vendor",
      "AES-256 is fine; the RSA key wrap is quantum-vulnerable."),
     ("INV-09", "Code signing for clinic app", "Digital Services", "B2", "key", "ECDSA", "P-256",
      "n/a", "n/a", "Yes", "Software integrity", "In-house", "Plan ML-DSA signing alongside ECDSA."),
-    ("INV-10", "Medical device firmware updates", "Biomedical Engineering", "6", "key", "RSA",
+    ("INV-10", "Medical device firmware updates", "Biomedical Engineering", "5", "key", "RSA",
      "RSA-2048", "n/a", "n/a", "Yes", "Device integrity", "Device manufacturer", "Long device lifetime (10-15 years)."),
     ("INV-11", "Internal PKI (AD CS)", "IT Operations", "4", "certificate", "RSA", "RSA-2048 root",
      "X.509", "n/a", "Yes", "Device and user identity", "In-house", "Not browser-trusted, so the Chrome change does not apply."),
@@ -292,7 +292,7 @@ EXAMPLE_P256 = [
 EXAMPLE_ROADMAP = [
     ("Governance", "Name executive sponsor and PQC programme owner", "CISO", "", "2027-01", "2027-01", 2027, 0, "GREEN", "", "Board approval in January meeting."),
     ("Certificates", "Remove P-256 CA chains from public sites", "Digital Services", "Public CA", "2027-01", "2027-02", 2027, 5000, "AMBER", "Lab 4 findings", "Hard deadline: Chrome/Edge 15 Mar 2027."),
-    ("Inventory", "Complete crypto inventory (CBOM) for top 50 systems", "Security Architecture", "", "2027-01", "2027-06", 2027, 60000, "AMBER", "", "Use Lab 6 template; tool-assisted scanning."),
+    ("Inventory", "Complete crypto inventory (CBOM) for top 50 systems", "Security Architecture", "", "2027-01", "2027-06", 2027, 60000, "AMBER", "", "Use Lab 5 template; tool-assisted scanning."),
     ("Vendors", "Get PQC roadmaps from 5 critical vendors", "Procurement", "CDN, email, firewall, backup, devices", "2027-01", "2027-04", 2027, 0, "AMBER", "", "Add PQC clauses to renewals."),
     ("TLS", "Move billing API to TLS 1.3 with X25519MLKEM768", "Finance IT", "", "2027-03", "2027-09", 2027, 40000, "RED", "Inventory", "Currently TLS 1.2 only."),
     ("SSH", "Upgrade or isolate legacy lab-results SSH gateway", "Lab Systems", "Lab equipment vendor", "2027-04", "2027-12", 2027, 25000, "RED", "Vendor", "Network isolation if no firmware update."),

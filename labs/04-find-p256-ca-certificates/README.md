@@ -163,3 +163,8 @@ subject=C=US, O=Internet Security Research Group, CN=ISRG Root X2
 ## For your capstone
 
 For every public site you own, add a row to **3 P-256 CA findings**: leaf, intermediate and root key types, *affected yes/no*, expiry date and action. Keep `chain.txt` as evidence.
+
+## Where this fits
+
+- **Builds on:** the lecture *Deadlines Hitting In 2027*, the `openssl s_client` skills from [Lab 2](../02-quantum-safe-connections/README.md), and the "check our certificate chains" action from [Lab 3](../03-nsa-advisory-tabletop/README.md).
+- **Next:** [Lab 5](../05-mini-crypto-inventory/README.md). You've now checked connections and certificates one at a time. Next you record everything in one place: a crypto inventory.

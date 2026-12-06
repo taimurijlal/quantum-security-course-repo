@@ -66,3 +66,8 @@ You don't need to know *which* algorithm is weak to act. The NSA's actions (inve
 ## For your capstone
 
 Your 5-sentence board message becomes **Part 4: Board briefing** in `capstone/templates/4_board_briefing.md`. Your vendor list feeds the **5 Roadmap** sheet.
+
+## Where this fits
+
+- **Builds on:** the module *The Week Everything Accelerated*. You saw what happened and what is and isn't affected; here you decide what your organisation does about it.
+- **Next:** [Lab 4](../04-find-p256-ca-certificates/README.md). Most teams put "check our certificates" on their action list. Next you act on the first hard deadline: Chrome and Edge's P-256 CA change on 15 March 2027.

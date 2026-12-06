@@ -98,3 +98,8 @@ Two important limits:
 ## For your capstone
 
 Save your completed `pq_check_template.csv`. Each row becomes an entry in the **Crypto inventory** sheet of your Quantum Readiness Pack ([capstone](../../capstone/README.md)).
+
+## Where this fits
+
+- **Builds on:** the lecture *Hybrid In Practice: X25519MLKEM768*. You've seen how X25519 and ML-KEM-768 combine; now you see it in your own browser.
+- **Next:** [Lab 2](../02-quantum-safe-connections/README.md). You saw the browser's side of one connection. Next you check both ends yourself, for websites (TLS) and server logins (SSH).

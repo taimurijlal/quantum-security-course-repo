@@ -1,27 +1,30 @@
 # Changelog
 
-## 2027.2 – 6 December 2026: a shorter core path
+## 2027.2 – 6 December 2026: a shorter core path, in course order
 
 12 labs was too many for a course aimed at security, risk and GRC professionals. There are now **6 core labs**, each feeding the capstone, plus **5 optional bonus labs**. No lab content was lost.
 
-| Before | Now |
-|---|---|
-| Lab 1 Is my connection post-quantum? | **Lab 1** (unchanged) |
-| Lab 3 Mosca risk calculator | **Lab 2** |
-| Lab 4 NSA advisory tabletop | **Lab 3** |
-| Lab 5 Find P-256 CA certificates | **Lab 4** |
-| Lab 7 Post-quantum TLS handshake + Lab 8 Is your SSH quantum-safe? | **Lab 5** Is this connection quantum-safe? (TLS and SSH) |
-| Lab 9 Mini crypto inventory | **Lab 6** |
-| Lab 2 Your first qubit circuit | Bonus **B1** |
-| Lab 6 Generate a post-quantum key and certificate | Bonus **B2** |
-| Lab 10 ML-KEM in code | Bonus **B3** |
-| Lab 11 Find hard-coded crypto | Bonus **B4** |
-| Lab 12 Blockchain key exposure | Bonus **B5** |
+The core labs now follow the order of the course: each one comes straight after the lecture it puts into practice, and ends with a **Where this fits** section saying what it builds on and what comes next.
 
-- **New Lab 5** merges the TLS and SSH labs. Its TLS part now uses the `tls-pq` practice server, so it no longer depends on the key and certificate made in B2. Its expected output now also shows the server's 1,120-byte key share.
+| Before (2027.1) | Now | Do it after the lecture |
+|---|---|---|
+| Lab 1 Is my connection post-quantum? | **Lab 1** | Hybrid In Practice: X25519MLKEM768 |
+| Lab 7 Post-quantum TLS handshake + Lab 8 Is your SSH quantum-safe? | **Lab 2** Is this connection quantum-safe? (TLS and SSH) | Hybrid In Practice: X25519MLKEM768 |
+| Lab 4 NSA advisory tabletop | **Lab 3** | The Week Everything Accelerated |
+| Lab 5 Find P-256 CA certificates | **Lab 4** | Deadlines Hitting In 2027 |
+| Lab 9 Mini crypto inventory | **Lab 5** | Discovery and Inventory |
+| Lab 3 Mosca risk calculator | **Lab 6** | Quantum Risk Assessment |
+| Lab 2 Your first qubit circuit | Bonus **B1** | Four key principles of quantum mechanics |
+| Lab 6 Generate a post-quantum key and certificate | Bonus **B2** | NIST Standards on PQC |
+| Lab 10 ML-KEM in code | Bonus **B3** | NIST Standards on PQC |
+| Lab 11 Find hard-coded crypto | Bonus **B4** | Discovery and Inventory |
+| Lab 12 Blockchain key exposure | Bonus **B5** | The Real Blockchain Risk: Exposed Keys |
+
+- **New Lab 2** merges the TLS and SSH labs. Its TLS part uses the `tls-pq` practice server, so it doesn't depend on the key and certificate made in B2. Its expected output now also shows the server's 1,120-byte key share.
 - Bonus labs live in `bonus/` and are mounted read-only at `~/bonus` in the toolbox.
-- `scripts/test_labs.sh` still has 33 checks; the Lab 5 TLS checks were rewritten for `tls-pq`. Its scratch folder is inside the toolbox (`/tmp`), not the bind-mounted `environment/work`, which on Linux hosts can belong to a different user ID. SETUP.md has a fix for Linux learners who hit this.
+- `scripts/test_labs.sh` still has 33 checks; the TLS checks were rewritten for `tls-pq`. Its scratch folder is inside the toolbox (`/tmp`), not the bind-mounted `environment/work`, which on Linux hosts can belong to a different user ID. SETUP.md has a fix for Linux learners who hit this.
 - The capstone example's "Source lab" column uses the new numbers.
+- The repository is now `taimurijlal/quantum-security-course-repo`.
 
 The entry below describes the first release and uses the **old** lab numbers.
 

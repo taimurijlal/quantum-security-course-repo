@@ -41,7 +41,7 @@ rules:
   - id: config-p256-or-rsa
     languages: [generic]
     severity: INFO
-    message: Configuration mentions P-256 or RSA-2048. Check the certificate chain and key exchange (Labs 4 and 6).
+    message: Configuration mentions P-256 or RSA-2048. Check the certificate chain and key exchange (Labs 4 and 5).
     pattern-regex: (?i)(prime256v1|secp256r1|rsa[ _-]?2048)
     paths:
       include: ["*.conf"]

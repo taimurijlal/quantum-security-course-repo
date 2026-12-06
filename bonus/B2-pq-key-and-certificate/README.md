@@ -24,7 +24,7 @@ docker compose exec toolbox bash
 mkdir -p ~/work/labB2 && cd ~/work/labB2
 ```
 
-In Lab 5 the `tls-pq` server used an ML-DSA-65 certificate. Here you make one yourself and compare it with a classical one.
+In Lab 2 the `tls-pq` server used an ML-DSA-65 certificate. Here you make one yourself and compare it with a classical one.
 
 ## Steps
 

@@ -1,13 +1,13 @@
 Asset ID,System / asset,Owner,Source lab,Asset type (protocol / certificate / key / library),Algorithm,Key size or curve / parameter set,Protocol / version,Key exchange group,Quantum-vulnerable? (Yes / No / Partly),Data protected,Vendor,Notes / evidence
-INV-01,Patient portal (portal.larkspur.example),Digital Services,"1, 4, 6",protocol,ECDHE / ECDSA,X25519; P-256 leaf,TLS 1.3,X25519MLKEM768,Partly,"Patient records, appointments",CDN vendor,Key exchange is hybrid PQ (Lab 1). Certificate is classical.
+INV-01,Patient portal (portal.larkspur.example),Digital Services,"1, 4, 5",protocol,ECDHE / ECDSA,X25519; P-256 leaf,TLS 1.3,X25519MLKEM768,Partly,"Patient records, appointments",CDN vendor,Key exchange is hybrid PQ (Lab 1). Certificate is classical.
 INV-02,Portal certificate chain,Digital Services,4,certificate,ECDSA,"P-256 intermediate, P-384 root",X.509,n/a,Yes,Portal identity,Public CA,Intermediate CA uses P-256: affected by Chrome/Edge change on 15 Mar 2027.
 INV-03,Staff email (SaaS),IT Operations,1,protocol,ECDHE / RSA,X25519; RSA-2048 leaf,TLS 1.3,X25519MLKEM768,Partly,Internal email,Email SaaS,Ask vendor for PQ certificate roadmap.
-INV-04,Billing system API,Finance IT,6,protocol,ECDHE / RSA,P-256; RSA-2048,TLS 1.2,secp256r1,Yes,Billing and insurance,In-house,TLS 1.2 only: no PQ option. Upgrade to TLS 1.3.
-INV-05,Admin SSH to Linux servers,IT Operations,5,protocol,ML-KEM + X25519,mlkem768x25519-sha256,SSH-2 (OpenSSH 10.0),mlkem768x25519-sha256,Partly,Server administration,In-house,PQ key exchange; host and user keys still Ed25519.
-INV-06,Legacy lab-results SSH gateway,Lab Systems,5,protocol,ECDH,curve25519-sha256,SSH-2 (OpenSSH 8.4),curve25519-sha256,Yes,Lab results feed,Lab equipment vendor,Not PQ. Vendor firmware controls the SSH version.
-INV-07,Site-to-site VPN,Network,6,protocol,IKEv2 DH group 19,P-256,IKEv2,ECP-256,Yes,All inter-site traffic,Firewall vendor,Ask vendor for ML-KEM (RFC 9370) support.
-INV-08,Backup encryption,IT Operations,6,key,"AES-256-GCM, RSA-3072 key wrap",AES-256; RSA-3072,n/a,n/a,Partly,All backups (20+ years),Backup vendor,AES-256 is fine; the RSA key wrap is quantum-vulnerable.
+INV-04,Billing system API,Finance IT,5,protocol,ECDHE / RSA,P-256; RSA-2048,TLS 1.2,secp256r1,Yes,Billing and insurance,In-house,TLS 1.2 only: no PQ option. Upgrade to TLS 1.3.
+INV-05,Admin SSH to Linux servers,IT Operations,2,protocol,ML-KEM + X25519,mlkem768x25519-sha256,SSH-2 (OpenSSH 10.0),mlkem768x25519-sha256,Partly,Server administration,In-house,PQ key exchange; host and user keys still Ed25519.
+INV-06,Legacy lab-results SSH gateway,Lab Systems,2,protocol,ECDH,curve25519-sha256,SSH-2 (OpenSSH 8.4),curve25519-sha256,Yes,Lab results feed,Lab equipment vendor,Not PQ. Vendor firmware controls the SSH version.
+INV-07,Site-to-site VPN,Network,5,protocol,IKEv2 DH group 19,P-256,IKEv2,ECP-256,Yes,All inter-site traffic,Firewall vendor,Ask vendor for ML-KEM (RFC 9370) support.
+INV-08,Backup encryption,IT Operations,5,key,"AES-256-GCM, RSA-3072 key wrap",AES-256; RSA-3072,n/a,n/a,Partly,All backups (20+ years),Backup vendor,AES-256 is fine; the RSA key wrap is quantum-vulnerable.
 INV-09,Code signing for clinic app,Digital Services,B2,key,ECDSA,P-256,n/a,n/a,Yes,Software integrity,In-house,Plan ML-DSA signing alongside ECDSA.
-INV-10,Medical device firmware updates,Biomedical Engineering,6,key,RSA,RSA-2048,n/a,n/a,Yes,Device integrity,Device manufacturer,Long device lifetime (10-15 years).
+INV-10,Medical device firmware updates,Biomedical Engineering,5,key,RSA,RSA-2048,n/a,n/a,Yes,Device integrity,Device manufacturer,Long device lifetime (10-15 years).
 INV-11,Internal PKI (AD CS),IT Operations,4,certificate,RSA,RSA-2048 root,X.509,n/a,Yes,Device and user identity,In-house,"Not browser-trusted, so the Chrome change does not apply."
 INV-12,Mobile app (iOS/Android) to API,Digital Services,B4,library,"ECDH, RSA",P-256; RSA-2048,TLS 1.3,X25519MLKEM768,Partly,Patient data in transit,In-house,Hard-coded RSA-2048 found in app code (Lab B4).
