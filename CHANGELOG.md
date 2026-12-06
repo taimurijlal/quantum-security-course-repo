@@ -1,5 +1,30 @@
 # Changelog
 
+## 2027.2 – 6 December 2026: a shorter core path
+
+12 labs was too many for a course aimed at security, risk and GRC professionals. There are now **6 core labs**, each feeding the capstone, plus **5 optional bonus labs**. No lab content was lost.
+
+| Before | Now |
+|---|---|
+| Lab 1 Is my connection post-quantum? | **Lab 1** (unchanged) |
+| Lab 3 Mosca risk calculator | **Lab 2** |
+| Lab 4 NSA advisory tabletop | **Lab 3** |
+| Lab 5 Find P-256 CA certificates | **Lab 4** |
+| Lab 7 Post-quantum TLS handshake + Lab 8 Is your SSH quantum-safe? | **Lab 5** Is this connection quantum-safe? (TLS and SSH) |
+| Lab 9 Mini crypto inventory | **Lab 6** |
+| Lab 2 Your first qubit circuit | Bonus **B1** |
+| Lab 6 Generate a post-quantum key and certificate | Bonus **B2** |
+| Lab 10 ML-KEM in code | Bonus **B3** |
+| Lab 11 Find hard-coded crypto | Bonus **B4** |
+| Lab 12 Blockchain key exposure | Bonus **B5** |
+
+- **New Lab 5** merges the TLS and SSH labs. Its TLS part now uses the `tls-pq` practice server, so it no longer depends on the key and certificate made in B2. Its expected output now also shows the server's 1,120-byte key share.
+- Bonus labs live in `bonus/` and are mounted read-only at `~/bonus` in the toolbox.
+- `scripts/test_labs.sh` still has 33 checks; the Lab 5 TLS checks were rewritten for `tls-pq`. Its scratch folder is inside the toolbox (`/tmp`), not the bind-mounted `environment/work`, which on Linux hosts can belong to a different user ID. SETUP.md has a fix for Linux learners who hit this.
+- The capstone example's "Source lab" column uses the new numbers.
+
+The entry below describes the first release and uses the **old** lab numbers.
+
 ## 2027.1 – 6 December 2026 (first release)
 
 First release of the hands-on labs for the 2027 edition of the course.

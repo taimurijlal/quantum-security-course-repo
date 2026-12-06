@@ -49,6 +49,7 @@ services:
     volumes:
       - labcerts:/lab-certs:ro
       - ../labs:/home/student/labs:ro
+      - ../bonus:/home/student/bonus:ro
       - ./work:/home/student/work
     environment:
       LAB_ROOTS: /lab-certs/lab-roots.crt

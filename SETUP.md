@@ -2,7 +2,7 @@
 
 > Last verified: 6 December 2026 · Docker Desktop 29.10 / Docker Compose 5.8 on macOS (Apple silicon). The same images build on Linux x86-64 in GitHub Actions.
 
-You need this for Labs 5–11 only. Labs 1–4 and 12 need just a web browser or a spreadsheet.
+You need this for Labs 4–6 and bonus labs B2–B4 only. Labs 1–3 and bonus labs B1 and B5 need just a web browser or a spreadsheet.
 
 ## 1. Install Docker
 
@@ -28,7 +28,7 @@ docker compose version
 With git:
 
 ```bash
-git clone <this repository's URL>
+git clone https://github.com/taimurijlal/quantum-course-repo.git
 ```
 
 Or on the GitHub page click **Code → Download ZIP** and unzip it.
@@ -87,7 +87,7 @@ docker compose exec toolbox bash
 Your prompt changes to `student@…:~/work$`. You're now inside the toolbox, and every lab command runs here.
 
 - `~/work` is the `environment/work` folder on your computer. Save results there to open them in Excel or a text editor.
-- `~/labs` is a read-only copy of the `labs/` folder.
+- `~/labs` and `~/bonus` are read-only copies of the `labs/` and `bonus/` folders.
 - Type `exit` to leave the toolbox.
 
 ## 6. Stop or reset
@@ -106,6 +106,7 @@ Your prompt changes to `student@…:~/work$`. You're now inside the toolbox, and
 | `docker: command not found` | Close and reopen your terminal after installing Docker. On a Mac, Docker Desktop may need to finish its first-run setup. |
 | Build fails at `apt-get update` | Network or proxy issue. The build downloads from `snapshot.debian.org` and `pypi.org`. Corporate proxies may block these; try another network, or ask IT. |
 | `port is already allocated` | The lab doesn't publish ports to your computer, so this means another project is clashing. Run `docker compose down` in that project. |
+| Linux: `Permission denied` when saving to `~/work` | The toolbox user has ID 1000; your Linux user has a different ID. In `environment/`, run `chmod 777 work` once. (Windows and Mac aren't affected.) |
 | `verify.sh` fails | Rebuild without the cache: `docker compose build --no-cache` then `docker compose up -d`. |
 | SSH labs say `Permission denied (publickey)` | Restart the toolbox: `docker compose restart toolbox`. |
 | Windows: `bash\r: No such file or directory` | Git changed the line endings. Run `git config --global core.autocrlf input`, delete the folder and clone again. |
@@ -119,4 +120,4 @@ From the repository root:
 scripts/test_labs.sh
 ```
 
-It builds the environment, runs Labs 5–11 inside the toolbox, and checks 33 key results (for example `X25519MLKEM768`, `mldsa65`, `NIST CURVE: P-256` and `mlkem768x25519-sha256`).
+It builds the environment, runs Labs 4–6 and bonus labs B2–B4 inside the toolbox, and checks 33 key results (for example `X25519MLKEM768`, `mldsa65`, `NIST CURVE: P-256` and `mlkem768x25519-sha256`).

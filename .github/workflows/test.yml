@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build environment and run Labs 5-11
+      - name: Build environment and run Labs 4-6 and B2-B4
         run: scripts/test_labs.sh
 
       - name: Show container logs on failure

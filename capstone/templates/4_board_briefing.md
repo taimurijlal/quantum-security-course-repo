@@ -2,7 +2,7 @@
 
 **To:** Board of Directors **From:** ____________ **Date:** ____________ **Decision needed:** Yes / No
 
-## The message (5 sentences, from Lab 4)
+## The message (5 sentences, from Lab 3)
 
 1. **Facts:**
 2. **Impact:**

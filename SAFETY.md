@@ -14,14 +14,14 @@ That includes connecting with `openssl s_client`, running `nmap` or `testssl.sh`
 |---|---|
 | Anything against the practice targets (`tls-pq`, `tls-legacy`, `tls-good`, `ssh-pq`, `ssh-legacy`) | ✅ Yes, they run on your own computer |
 | Visiting a website normally and reading your browser's security panel (Lab 1) | ✅ Yes, it's ordinary browsing |
-| Looking at public blockchain data in a block explorer (Lab 12) | ✅ Yes, it's public, read-only data |
-| Checking the certificate chain or TLS settings of **your own** website (Labs 5, 9) | ✅ Yes, if you own it or have permission |
+| Looking at public blockchain data in a block explorer (Lab B5) | ✅ Yes, it's public, read-only data |
+| Checking the certificate chain or TLS settings of **your own** website (Labs 4, 6) | ✅ Yes, if you own it or have permission |
 | Scanning your employer's systems | ⚠️ Only with **written** permission from the system owner, and following your security team's process |
 | Scanning, probing or brute-forcing anyone else's systems | ❌ No |
 
 ## Getting permission at work
 
-Before you run Labs 5, 8 or 9 against work systems:
+Before you run Labs 4, 5 or 6 against work systems:
 
 1. Get written approval from the system owner and your security team. An email is fine; a formal scan authorisation is better.
 2. Agree the scope (hostnames and IP addresses), the time window and the tools you'll use.
@@ -40,4 +40,4 @@ Before you share your Quantum Readiness Pack publicly, remove hostnames, IP addr
 
 ## Not advice
 
-These labs are educational. Nothing here is legal advice or investment advice. In particular, Lab 12 discusses Bitcoin only as an example of exposed public keys.
+These labs are educational. Nothing here is legal advice or investment advice. In particular, Lab B5 discusses Bitcoin only as an example of exposed public keys.
