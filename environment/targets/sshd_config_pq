@@ -1,0 +1,8 @@
+# ssh-pq practice target: OpenSSH 10.x with its default (post-quantum) key exchange.
+Port 22
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+AllowUsers student
+UsePAM no

@@ -1,0 +1,63 @@
+# Lab environment: a student toolbox plus practice targets on a private network.
+# Start:   docker compose up -d --build      (from the environment/ folder)
+# Use:     docker compose exec toolbox bash
+# Stop:    docker compose down -v
+name: qlabs
+
+x-target: &target
+  build: ./targets
+  image: qlabs-targets:2027.1
+  depends_on:
+    certs:
+      condition: service_completed_successfully
+  volumes:
+    - labcerts:/lab-certs:ro
+  networks: [lab]
+  restart: unless-stopped
+
+services:
+  certs:
+    build: ./targets
+    image: qlabs-targets:2027.1
+    command: ["make-certs.sh", "/lab-certs"]
+    volumes:
+      - labcerts:/lab-certs
+    networks: [lab]
+
+  tls-pq:
+    <<: *target
+    command: ["start-tls.sh", "tls-pq"]
+  tls-legacy:
+    <<: *target
+    command: ["start-tls.sh", "tls-legacy"]
+  tls-good:
+    <<: *target
+    command: ["start-tls.sh", "tls-good"]
+  ssh-pq:
+    <<: *target
+    command: ["start-ssh.sh", "pq"]
+  ssh-legacy:
+    <<: *target
+    command: ["start-ssh.sh", "legacy"]
+
+  toolbox:
+    build: .
+    image: qlabs-toolbox:2027.1
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    volumes:
+      - labcerts:/lab-certs:ro
+      - ../labs:/home/student/labs:ro
+      - ./work:/home/student/work
+    environment:
+      LAB_ROOTS: /lab-certs/lab-roots.crt
+    command: ["bash", "-c", "mkdir -p ~/lab-keys && cp /lab-certs/id_ed25519_lab* ~/lab-keys/ && chmod 600 ~/lab-keys/id_ed25519_lab && sleep infinity"]
+    networks: [lab]
+    init: true
+
+volumes:
+  labcerts:
+
+networks:
+  lab:

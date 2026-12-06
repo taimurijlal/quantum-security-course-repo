@@ -1,0 +1,47 @@
+# Semgrep rules for Lab 11: find quantum-vulnerable public-key cryptography.
+# These are teaching rules, not a complete scanner. Each match is a lead to
+# record in your crypto inventory, not a confirmed vulnerability.
+rules:
+  - id: python-rsa-keygen
+    languages: [python]
+    severity: WARNING
+    message: RSA key generation (quantum-vulnerable public-key crypto). Record key size and use.
+    metadata: {algorithm: RSA, quantum_vulnerable: true}
+    pattern: rsa.generate_private_key(...)
+  - id: python-ec-keygen
+    languages: [python]
+    severity: WARNING
+    message: Elliptic-curve key generation (ECDSA/ECDH, quantum-vulnerable). Record the curve.
+    metadata: {algorithm: ECC, quantum_vulnerable: true}
+    pattern: ec.generate_private_key(...)
+  - id: python-rsa-oaep-encrypt
+    languages: [python]
+    severity: ERROR
+    message: RSA encryption of data - harvest-now-decrypt-later risk. Consider ML-KEM key wrapping (Lab 10).
+    metadata: {algorithm: RSA-OAEP, quantum_vulnerable: true}
+    pattern: $KEY.encrypt($DATA, padding.OAEP(...))
+  - id: js-node-ecdh-or-rsa
+    languages: [javascript]
+    severity: WARNING
+    message: Node.js classical key agreement or RSA key generation (quantum-vulnerable).
+    metadata: {quantum_vulnerable: true}
+    pattern-either:
+      - pattern: crypto.createECDH(...)
+      - pattern: crypto.generateKeyPairSync('rsa', ...)
+      - pattern: crypto.getDiffieHellman(...)
+  - id: java-classical-pubkey
+    languages: [java]
+    severity: WARNING
+    message: Java classical public-key algorithm (RSA/EC/ECDSA, quantum-vulnerable).
+    metadata: {quantum_vulnerable: true}
+    pattern-either:
+      - pattern: KeyPairGenerator.getInstance("RSA")
+      - pattern: KeyPairGenerator.getInstance("EC")
+      - pattern: Signature.getInstance("SHA256withECDSA")
+  - id: config-p256-or-rsa
+    languages: [generic]
+    severity: INFO
+    message: Configuration mentions P-256 or RSA-2048. Check the certificate chain and key exchange (Labs 5 and 9).
+    pattern-regex: (?i)(prime256v1|secp256r1|rsa[ _-]?2048)
+    paths:
+      include: ["*.conf"]

@@ -1,0 +1,9 @@
+# ssh-legacy practice target: deliberately restricted to a classical key exchange.
+Port 22
+KexAlgorithms curve25519-sha256
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+AllowUsers student
+UsePAM no

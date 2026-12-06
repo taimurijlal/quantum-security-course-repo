@@ -1,0 +1,17 @@
+# Student work and generated lab files (never commit keys or captures)
+environment/work/*
+!environment/work/.gitkeep
+*.key
+*.pem
+*.csr
+*.sig
+chain.txt
+cert-[0-9][0-9]
+*.pcap
+*.pcapng
+# OS / editor
+.DS_Store
+*.swp
+__pycache__/
+.venv/
+~$*.xlsx

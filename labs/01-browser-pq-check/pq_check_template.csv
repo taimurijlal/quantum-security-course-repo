@@ -1,0 +1,7 @@
+Site,Browser and version,Date checked,TLS version,Key exchange,Post-quantum (Yes/No),Notes
+https://www.google.com (example),Chrome 1xx,YYYY-MM-DD,TLS 1.3,X25519MLKEM768,Yes,Example row - replace with your own result
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,

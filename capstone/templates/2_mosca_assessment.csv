@@ -1,0 +1,9 @@
+Data type,Owner,x: years the data must stay secret,y: years to migrate this system,z: Scenario A (CRQC in 15 years),z: Scenario B (CRQC in 10 years),z: Scenario C (CRQC in 6 years),Result A,Result B,Result C,Notes
+,,,,15,10,6,"=IF(OR(C2="""",D2=""""),"""",IF(C2+D2>E2,""RED"",""GREEN""))","=IF(OR(C2="""",D2=""""),"""",IF(C2+D2>F2,""RED"",""GREEN""))","=IF(OR(C2="""",D2=""""),"""",IF(C2+D2>G2,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C3="""",D3=""""),"""",IF(C3+D3>E3,""RED"",""GREEN""))","=IF(OR(C3="""",D3=""""),"""",IF(C3+D3>F3,""RED"",""GREEN""))","=IF(OR(C3="""",D3=""""),"""",IF(C3+D3>G3,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C4="""",D4=""""),"""",IF(C4+D4>E4,""RED"",""GREEN""))","=IF(OR(C4="""",D4=""""),"""",IF(C4+D4>F4,""RED"",""GREEN""))","=IF(OR(C4="""",D4=""""),"""",IF(C4+D4>G4,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C5="""",D5=""""),"""",IF(C5+D5>E5,""RED"",""GREEN""))","=IF(OR(C5="""",D5=""""),"""",IF(C5+D5>F5,""RED"",""GREEN""))","=IF(OR(C5="""",D5=""""),"""",IF(C5+D5>G5,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C6="""",D6=""""),"""",IF(C6+D6>E6,""RED"",""GREEN""))","=IF(OR(C6="""",D6=""""),"""",IF(C6+D6>F6,""RED"",""GREEN""))","=IF(OR(C6="""",D6=""""),"""",IF(C6+D6>G6,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C7="""",D7=""""),"""",IF(C7+D7>E7,""RED"",""GREEN""))","=IF(OR(C7="""",D7=""""),"""",IF(C7+D7>F7,""RED"",""GREEN""))","=IF(OR(C7="""",D7=""""),"""",IF(C7+D7>G7,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C8="""",D8=""""),"""",IF(C8+D8>E8,""RED"",""GREEN""))","=IF(OR(C8="""",D8=""""),"""",IF(C8+D8>F8,""RED"",""GREEN""))","=IF(OR(C8="""",D8=""""),"""",IF(C8+D8>G8,""RED"",""GREEN""))",
+,,,,15,10,6,"=IF(OR(C9="""",D9=""""),"""",IF(C9+D9>E9,""RED"",""GREEN""))","=IF(OR(C9="""",D9=""""),"""",IF(C9+D9>F9,""RED"",""GREEN""))","=IF(OR(C9="""",D9=""""),"""",IF(C9+D9>G9,""RED"",""GREEN""))",
