@@ -1,12 +1,13 @@
 # Changelog
 
-## 2027.3 – 7 December 2026: Labs 2, 3 and 4 in plain language
+## 2027.3 – 7 December 2026: Labs 2, 3, 4 and 5 in plain language
 
-**Labs 3 and 4** now get the same treatment as Lab 2 (below):
+**Labs 3, 4 and 5** now get the same treatment as Lab 2 (below):
 
 - **Lab 3:** a who-said-what timeline of the December 2026 week, a table explaining NSA, CISA, ONCD, NIST and "National Security System", a fact-or-speculation test, a minute-by-minute timetable, and the NSA's six actions translated into plain English with an example each (firmware, hardware roots of trust, CNSA 2.0, fielded equipment, crypto-agility). Plus diagrams for turning an action into "who does what by when", the five vendor types (with CDN and identity provider explained), and the 5-sentence board message.
 - **Lab 4:** diagrams of a certificate chain (root, intermediate, leaf), what Chrome and Edge check from 15 March 2027, the five-stage plan, what `csplit` does to `chain.txt`, and where the root is looked up. Each command is taken apart, the `s:` / `a:PKEY` / `i:` lines are annotated, and the two practice chains are shown side by side with a verdict. A leftover "Replace `HOST`" instruction was removed.
-- The steps, commands and expected output of both labs are unchanged. `scripts/test_labs.sh` still passes all 33 checks.
+- **Lab 5:** a CBOM explained as an ingredients list, the four-stage plan, ports as numbered doors, and a table of terms (nmap, testssl.sh, KEM, sig_algs, cipher suite, forward secrecy, CSV, CycloneDX). Each command is taken apart, the testssl.sh output is annotated, a CBOM row is broken into its four column groups, the finding sentence is labelled part by part, and there's a one-glance summary of all five servers and a CSV-vs-JSON comparison.
+- The steps, commands and expected output of all three labs are unchanged. `scripts/test_labs.sh` still passes all 33 checks.
 
 Lab 2 used terms the course hadn't explained yet (handshake, key share, certificate, verify code, hex) and long commands with no explanation. It now has:
 
