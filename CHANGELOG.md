@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027.3 – 7 December 2026: Lab 2 in plain language
+
+Lab 2 used terms the course hadn't explained yet (handshake, key share, certificate, verify code, hex) and long commands with no explanation. It now has:
+
+- **The ideas in 5 minutes**: text diagrams of a client and server, the TLS handshake, and the X25519 + ML-KEM-768 hybrid, plus a table of the words used in the lab.
+- A diagram of the lab setup, and one that takes an `openssl` command apart piece by piece.
+- For every step, **What you're doing** and **Look for** lines.
+- A guide to decoding SSH names such as `mlkem768x25519-sha256`.
+- **Reading your results** (replacing "What it means"): side-by-side annotated results for the two TLS servers, and a diagram of where the extra 1,184 and 1,088 bytes of the hybrid key shares come from.
+
+The steps, commands and expected output are unchanged. `scripts/test_labs.sh` still passes all 33 checks.
+
 ## 2027.2 – 6 December 2026: a shorter core path, in course order
 
 12 labs was too many for a course aimed at security, risk and GRC professionals. There are now **6 core labs**, each feeding the capstone, plus **5 optional bonus labs**. No lab content was lost.
