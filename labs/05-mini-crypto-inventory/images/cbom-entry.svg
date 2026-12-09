@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="290" viewBox="0 0 820 290" role="img" aria-labelledby="t d">
+  <title id="t">One entry in a CBOM: TLS on tls-legacy</title>
+  <desc id="d">Where: tls-legacy, port 443; Used for: key exchange (agreeing the secret key); Algorithm: ECDH with X25519, P-256 or P-384; Quantum-vulnerable?: YES: no post-quantum option offered; Found by: testssl.sh, 6 December 2026.</desc>
+  <defs></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="288.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <rect x="60" y="20" width="700" height="250" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="84" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">CBOM entry: TLS on tls-legacy</text>
+  <line x1="60" y1="70" x2="760" y2="70" stroke="#0969DA" stroke-width="1"/>
+  <text x="84" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">Where</text>
+  <text x="290" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">tls-legacy, port 443</text>
+  <text x="84" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">Used for</text>
+  <text x="290" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">key exchange (agreeing the secret key)</text>
+  <text x="84" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">Algorithm</text>
+  <text x="290" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">ECDH with X25519, P-256 or P-384</text>
+  <text x="84" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">Quantum-vulnerable?</text>
+  <text x="290" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">YES: no post-quantum option offered</text>
+  <text x="84" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">Found by</text>
+  <text x="290" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">testssl.sh, 6 December 2026</text>
+</svg>

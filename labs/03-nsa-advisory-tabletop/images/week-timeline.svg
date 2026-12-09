@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="589" viewBox="0 0 820 589" role="img" aria-labelledby="t d">
+  <title id="t">Who said what, 30 November to 5 December 2026</title>
+  <desc id="d">30 Nov Lattice research papers: A theoretical attack on the maths behind ML-KEM and ML-DSA, at an impractical cost. Unrelated to 2 Dec. 2 Dec NSA: "Immediately accelerate" the move to post-quantum cryptography. Lists 6 actions (step 3).  NSA + CISA + ONCD (joint statement): AI companies disclosed discoveries affecting some cryptography in use. No immediate, widespread threat.  : The affected algorithms are NOT named. 3 Dec Chrome: Blocks P-256 CA certificate chains from 15 March 2027.  NIST: Confident its post-quantum standards are sound. 4 Dec Microsoft Edge: Same P-256 CA change, same date. 5 Dec OpenAI + Anthropic: The weaknesses are in underlying maths. NIST's post-quantum standards are not affected.</desc>
+  <defs></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="587.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <line x1="100" y1="30" x2="100" y2="569" stroke="#818B98" stroke-width="2"/>
+  <circle cx="100" cy="44" r="7" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="82" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">30 Nov</text>
+  <text x="124" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">Lattice research papers</text>
+  <text x="124" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">A theoretical attack on the maths behind ML-KEM and ML-DSA, at an impractical cost.</text>
+  <text x="124" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Unrelated to 2 Dec.</text>
+  <circle cx="100" cy="125" r="7" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="82" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">2 Dec</text>
+  <text x="124" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">NSA</text>
+  <text x="124" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">"Immediately accelerate" the move to post-quantum cryptography. Lists 6 actions</text>
+  <text x="124" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">(step 3).</text>
+  <text x="124" y="211" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">NSA + CISA + ONCD (joint statement)</text>
+  <text x="124" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">AI companies disclosed discoveries affecting some cryptography in use. No immediate,</text>
+  <text x="124" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">widespread threat.</text>
+  <rect x="120" y="275" width="330" height="30" rx="8" fill="#FFF8C5" stroke="#BF8700" stroke-width="1.5"/>
+  <text x="134" y="295" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9A6700" text-anchor="start" xml:space="preserve">The affected algorithms are NOT named.</text>
+  <circle cx="100" cy="329" r="7" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="82" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">3 Dec</text>
+  <text x="124" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">Chrome</text>
+  <text x="124" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Blocks P-256 CA certificate chains from 15 March 2027.</text>
+  <text x="124" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">NIST</text>
+  <text x="124" y="417" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Confident its post-quantum standards are sound.</text>
+  <circle cx="100" cy="451" r="7" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="82" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">4 Dec</text>
+  <text x="124" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">Microsoft Edge</text>
+  <text x="124" y="478" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Same P-256 CA change, same date.</text>
+  <circle cx="100" cy="512" r="7" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="82" y="517" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">5 Dec</text>
+  <text x="124" y="517" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">OpenAI + Anthropic</text>
+  <text x="124" y="539" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">The weaknesses are in underlying maths. NIST's post-quantum standards are not</text>
+  <text x="124" y="559" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">affected.</text>
+</svg>

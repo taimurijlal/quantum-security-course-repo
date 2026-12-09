@@ -24,23 +24,7 @@ This lab follows the lecture *Hybrid In Practice: X25519MLKEM768*.
 
 ### 1. Two kinds of connection
 
-```text
-  TLS: the padlock in your browser
-  +-------------+                          +-------------------+
-  |   CLIENT                                                   SERVER
-     |                                                        |
-     |  1. "Hello. I can use these key exchange methods.      |
-     |      Here is my KEY SHARE." -------------------------->|
-     |                                                        |
-     |  2. "Let's use this one. Here is MY key share,         |
-     |      my CERTIFICATE, and my SIGNATURE." <--------------|
-     |                                                        |
-     |  3. Both sides combine the two key shares into the     |
-     |     same secret key. Nobody listening can work it out. |
-     |                                                        |
-     |  4. Everything after this is encrypted with that key   |
-     |  <====================================================>|
-```
+![Two kinds of connection: TLS and SSH. TLS: your browser (the client) talks to a website or app (the server). SSH: an admin laptop (the client) logs in to a Linux server. In both, traffic travels encrypted in both directions.](images/connections.svg)
 
 The **client** is the side that starts the connection. The **server** is the side that answers. Both TLS and SSH have the same job: keep what travels between them secret, and prove you're talking to the right server.
 
@@ -48,21 +32,7 @@ The **client** is the side that starts the connection. The **server** is the sid
 
 Before any real data is sent, the client and server run a short **handshake**. Here's TLS 1.3, simplified:
 
-```text
-   CLIENT                                                    SERVER
-     |                                                        |
-     |  1. "Hello. I can use these key exchange methods.      |
-     |      Here is my KEY SHARE."  ---------------------->   |
-     |                                                        |
-     |  2. "Let's use this one. Here is MY key share,         |
-     |      my CERTIFICATE, and my SIGNATURE."  <----------   |
-     |                                                        |
-     |  3. Both sides combine the two key shares into the     |
-     |     same secret key. Nobody listening can work it out. |
-     |                                                        |
-     |  4. Everything after this is encrypted with that key   |
-     |  <====================================================>|
-```
+![The TLS 1.3 handshake, simplified. 1. The client says hello, lists the key exchange methods it supports and sends its key share. 2. The server picks one and replies with its own key share, its certificate and its signature. 3. Both sides combine the two key shares into the same secret key. 4. Everything after that is encrypted with that key.](images/tls-handshake.svg)
 
 Two parts of the handshake matter for quantum risk:
 
@@ -77,13 +47,7 @@ That's why this lab looks mainly at **key exchange**.
 
 You met this in the lecture. **X25519MLKEM768** is two key exchanges run side by side:
 
-```text
-   X25519MLKEM768  =   X25519            +   ML-KEM-768
-                       classical,            post-quantum,
-                       well tested           NIST standard (FIPS 203)
-
-   An attacker has to break BOTH to read the traffic.
-```
+![X25519MLKEM768 is X25519 plus ML-KEM-768. The hybrid X25519MLKEM768 runs two key exchanges side by side: X25519, classical and well tested, and ML-KEM-768, the post-quantum NIST standard FIPS 203. An attacker has to break both to read the traffic.](images/hybrid.svg)
 
 ### 4. Words you'll see in this lab
 
@@ -114,19 +78,7 @@ Your prompt changes to `student@…:~/work$`. You're now inside the toolbox.
 
 Everything runs on your own computer, inside Docker. You don't touch the internet or anyone else's systems.
 
-```text
-  YOUR COMPUTER (Docker)
-  +-----------------------------------------------------------------+
-  |                                                                 |
-  |   +-----------+          +----------------------------------+   |
-  |   |  toolbox  | -------> | tls-pq      quantum-safe website |   |
-  |   |  (you     | -------> | tls-legacy  classical website    |   |
-  |   |   type    | -------> | ssh-pq      quantum-safe server  |   |
-  |   |   here)   | -------> | ssh-legacy  classical server     |   |
-  |   +-----------+          +----------------------------------+   |
-  |                                                                 |
-  +-----------------------------------------------------------------+
-```
+![Your lab setup. Everything runs inside Docker on your own computer. You type commands in the toolbox, which connects to four practice servers: tls-pq, a quantum-safe website; tls-legacy, a classical website; ssh-pq, a quantum-safe server; and ssh-legacy, a classical server.](images/lab-setup.svg)
 
 | Practice server | What it is | What you should find |
 |---|---|---|
@@ -141,14 +93,14 @@ The toolbox has a **lab-only SSH key** (like a password stored in a file) for th
 
 The TLS commands look long, but they're built from a few simple pieces. Here's step 1, taken apart:
 
-```text
- openssl s_client           -> act like a browser and connect
-   -connect tls-pq:443      -> to the server tls-pq, on port 443 (the web port)
-   -CAfile /lab-certs/...   -> trust the lab's own test CA, so the certificate check works
-   </dev/null               -> send nothing, so it disconnects right after the handshake
-   2>&1                     -> include the error and status messages in the output too
-   | grep -E "A|B|C"        -> only show me lines that contain A, B or C
-```
+| Part of the command | What it does |
+|---|---|
+| `openssl s_client` | Act like a browser and connect. |
+| `-connect tls-pq:443` | To the server tls-pq, on port 443 (the web port). |
+| `-CAfile /lab-certs/...` | Trust the lab's own test CA, so the certificate check works. |
+| `</dev/null` | Send nothing, so it disconnects right after the handshake. |
+| `2>&1` | Include the error and status messages in the output too. |
+| `\| grep -E "A\|B\|C"` | Only show me lines that contain A, B or C. |
 
 The `|` symbol (called a "pipe") passes the output of one command to the next. `grep` filters it, so you see 3 lines instead of about 60. If you're curious, run a command without the `| grep ...` part to see everything.
 
@@ -189,18 +141,7 @@ openssl s_client -connect tls-legacy:443 -groups X25519 -trace </dev/null 2>/dev
 
 SSH has its own handshake, with the same idea: client and server list the key exchange methods they support, and agree on one. OpenSSH writes these methods as long names. Here's how to decode them:
 
-```text
-   mlkem768x25519-sha256
-   \______/\____/ \____/
-      |      |      |
-      |      |      +-- sha256: the method used to mix the result into one key
-      |      +--------- x25519: the classical half
-      +----------------- mlkem768: the post-quantum half (ML-KEM-768)
-
-   So mlkem768x25519-sha256 is SSH's version of the same hybrid your browser uses.
-
-   curve25519-sha256  ->  classical only. No post-quantum half.
-```
+![How to read an SSH key exchange name. mlkem768x25519-sha256 has three parts: mlkem768, the post-quantum half (ML-KEM-768); x25519, the classical half; and sha256, the method used to mix the result into one key. It is SSH's version of the hybrid your browser uses. curve25519-sha256 is classical only.](images/ssh-kex-name.svg)
 
 ### Step 4. What can your SSH client do?
 
@@ -327,24 +268,7 @@ Warning: Permanently added 'ssh-legacy' (ED25519) to the list of known hosts.
 
 ### Steps 1 and 2: the same three questions, two different answers
 
-```text
-                         tls-pq                       tls-legacy
-                         (post-quantum)               (classical)
-
- How was the key   ->    Negotiated TLS1.3 group:     Peer Temp Key:
- agreed?                 X25519MLKEM768               X25519, 253 bits
-                         = hybrid. Safe from          = classical only. Recorded
-                           harvest now, decrypt later   traffic is at risk later
-
- How did the       ->    Peer signature type:         Peer signature type:
- server prove            mldsa65                      ecdsa_secp256r1_sha256
- who it is?              = ML-DSA, the post-quantum   = ECDSA on the P-256 curve,
-                           signature standard           classical
-
- Did the           ->    Verify return code: 0 (ok)   Verify return code: 0 (ok)
- certificate             = yes                        = yes
- check out?
-```
+![Steps 1 and 2: the same three questions, two different answers. tls-pq: key agreed with X25519MLKEM768, a hybrid that is safe from harvest now, decrypt later; the server proves who it is with mldsa65, the post-quantum ML-DSA signature; the certificate check returns 0 (ok). tls-legacy: key agreed with X25519 only, which is classical, so recorded traffic is at risk later; the signature is ecdsa_secp256r1_sha256, ECDSA on the P-256 curve, classical; the certificate check also returns 0 (ok).](images/tls-results.svg)
 
 - **Why a different line for the classical server?** OpenSSL prints `Negotiated TLS1.3 group` only for the newer post-quantum and hybrid methods. For a classical method it prints `Peer Temp Key` instead. "Peer" means the other side of the connection; "temp" because the key is thrown away after this one connection.
 - **Decoding `ecdsa_secp256r1_sha256`:** ECDSA is the classical signature method, `secp256r1` is another name for the P-256 curve, and SHA-256 is the hash used with it.
@@ -353,17 +277,7 @@ Warning: Permanently added 'ssh-legacy' (ED25519) to the list of known hosts.
 
 ### Step 3: what the extra bytes are
 
-```text
- Classical X25519
-   client key share  [##]                                          32 bytes
-   server key share  [##]                                          32 bytes
-
- Hybrid X25519MLKEM768
-   client key share  [########################################|##] 1,216 bytes
-                      ML-KEM-768 public key: 1,184             +X25519: 32
-   server key share  [####################################|##]     1,120 bytes
-                      ML-KEM-768 ciphertext: 1,088         +X25519: 32
-```
+![Key share sizes: classical X25519 versus hybrid X25519MLKEM768. Classical X25519: client and server key shares are 32 bytes each. Hybrid X25519MLKEM768: the client key share is 1,216 bytes, made of a 1,184-byte ML-KEM-768 public key plus the 32-byte X25519 key; the server key share is 1,120 bytes, made of a 1,088-byte ML-KEM-768 ciphertext plus 32 bytes of X25519.](images/key-share-sizes.svg)
 
 - The hybrid key share is the classical one **with the ML-KEM part added**. You can see both halves in the numbers.
 - The client sends an ML-KEM **public key**; the server uses it to lock up a secret and sends back the locked **ciphertext**. That's the "encapsulation" from the lecture on ML-KEM.

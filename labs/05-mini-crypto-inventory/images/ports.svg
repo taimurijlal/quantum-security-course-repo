@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="290" viewBox="0 0 820 290" role="img" aria-labelledby="t d">
+  <title id="t">Servers have numbered doors, called ports</title>
+  <desc id="d">A port scan knocks on each numbered door of a server. On tls-pq, door 22 (SSH) is closed and nothing answers; door 443 (HTTPS) is open and a website answers. Common ports: 443 for websites using TLS, 22 for SSH.</desc>
+  <defs><marker id="e-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969DA"/></marker><marker id="s-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969DA"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="288.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <rect x="30" y="95" width="160" height="70" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="110.0" y="125.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0969DA" text-anchor="middle" xml:space="preserve">nmap</text>
+  <text x="110.0" y="145.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">the port scanner</text>
+  <rect x="300" y="30" width="300" height="200" rx="10" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="450" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="bold" fill="#1F2328" text-anchor="middle" xml:space="preserve">SERVER: tls-pq</text>
+  <line x1="192" y1="130" x2="318" y2="109" stroke="#0969DA" stroke-width="1.6" marker-end="url(#e-blue)"/>
+  <text x="236" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0969DA" text-anchor="start" xml:space="preserve" font-style="italic">knock</text>
+  <rect x="320" y="85" width="260" height="48" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="336" y="115" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">door 22</text>
+  <text x="440" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">SSH</text>
+  <text x="566" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#59636E" text-anchor="end" xml:space="preserve">CLOSED</text>
+  <text x="612" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">nothing answers</text>
+  <line x1="192" y1="130" x2="318" y2="181" stroke="#0969DA" stroke-width="1.6" marker-end="url(#e-blue)"/>
+  <text x="236" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0969DA" text-anchor="start" xml:space="preserve" font-style="italic">knock</text>
+  <rect x="320" y="157" width="260" height="48" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="336" y="187" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">door 443</text>
+  <text x="440" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">HTTPS</text>
+  <text x="566" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="end" xml:space="preserve">OPEN</text>
+  <text x="612" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1A7F37" text-anchor="start" xml:space="preserve">a website answers</text>
+  <text x="410" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" xml:space="preserve"><tspan fill="#1F2328" font-weight="normal">Common ports:  </tspan><tspan fill="#1F2328" font-weight="bold">443</tspan><tspan fill="#1F2328" font-weight="normal"> = websites (HTTPS, uses TLS)     </tspan><tspan fill="#1F2328" font-weight="bold">22</tspan><tspan fill="#1F2328" font-weight="normal"> = SSH</tspan></text>
+</svg>

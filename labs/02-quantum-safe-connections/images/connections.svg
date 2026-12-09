@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-labelledby="t d">
+  <title id="t">Two kinds of connection: TLS and SSH</title>
+  <desc id="d">TLS: your browser (the client) talks to a website or app (the server). SSH: an admin laptop (the client) logs in to a Linux server. In both, traffic travels encrypted in both directions.</desc>
+  <defs><marker id="e-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A7F37"/></marker><marker id="s-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A7F37"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="298.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <text x="30" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">TLS: the padlock in your browser</text>
+  <rect x="30" y="55" width="200" height="70" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="130.0" y="85.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0969DA" text-anchor="middle" xml:space="preserve">CLIENT</text>
+  <text x="130.0" y="105.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">your browser</text>
+  <rect x="590" y="55" width="200" height="70" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="690.0" y="85.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">SERVER</text>
+  <text x="690.0" y="105.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">the website or app</text>
+  <line x1="240" y1="78" x2="580" y2="78" stroke="#1A7F37" stroke-width="2" marker-end="url(#e-green)"/>
+  <line x1="580" y1="104" x2="240" y2="104" stroke="#1A7F37" stroke-width="2" marker-end="url(#e-green)"/>
+  <text x="410" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1A7F37" text-anchor="middle" xml:space="preserve">encrypted</text>
+  <text x="410" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1A7F37" text-anchor="middle" xml:space="preserve">encrypted</text>
+  <text x="30" y="165" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">SSH: how IT staff log in to servers to manage them</text>
+  <rect x="30" y="180" width="200" height="70" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="130.0" y="210.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0969DA" text-anchor="middle" xml:space="preserve">CLIENT</text>
+  <text x="130.0" y="230.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">an admin's laptop</text>
+  <rect x="590" y="180" width="200" height="70" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="690.0" y="210.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">SERVER</text>
+  <text x="690.0" y="230.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">a Linux server</text>
+  <line x1="240" y1="203" x2="580" y2="203" stroke="#1A7F37" stroke-width="2" marker-end="url(#e-green)"/>
+  <line x1="580" y1="229" x2="240" y2="229" stroke="#1A7F37" stroke-width="2" marker-end="url(#e-green)"/>
+  <text x="410" y="197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1A7F37" text-anchor="middle" xml:space="preserve">encrypted</text>
+  <text x="410" y="247" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1A7F37" text-anchor="middle" xml:space="preserve">encrypted</text>
+  <text x="410" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="middle" xml:space="preserve">The client starts the connection. The server answers.</text>
+</svg>

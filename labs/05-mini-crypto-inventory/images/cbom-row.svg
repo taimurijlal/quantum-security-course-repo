@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="290" viewBox="0 0 820 290" role="img" aria-labelledby="t d">
+  <title id="t">One row of the CBOM, in four groups of columns</title>
+  <desc id="d">WHAT IS IT?: bom-ref proto-tls-legacy; Asset name TLS on tls-legacy; Asset type protocol. WHERE?: Where found tls-legacy:443; Owner Lab. HOW DOES IT WORK?: Primitive key-agree; Algorithm ECDH; Key size or curve X25519; P-256; P-384; Protocol TLS 1.2 and 1.3. IS IT A PROBLEM?: Quantum-vulnerable Yes; Notes No PQ group offered.</desc>
+  <defs></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="288.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8250DF" text-anchor="start" xml:space="preserve">WHAT IS IT?</text>
+  <rect x="20" y="46" width="190" height="224" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+  <text x="32" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">bom-ref</text>
+  <text x="32" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#8250DF" text-anchor="start" xml:space="preserve">proto-tls-legacy</text>
+  <text x="32" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Asset name</text>
+  <text x="32" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#8250DF" text-anchor="start" xml:space="preserve">TLS on tls-legacy</text>
+  <text x="32" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Asset type</text>
+  <text x="32" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#8250DF" text-anchor="start" xml:space="preserve">protocol</text>
+  <text x="222" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0E7C86" text-anchor="start" xml:space="preserve">WHERE?</text>
+  <rect x="218" y="46" width="140" height="224" rx="8" fill="#D8F5F3" stroke="#0E7C86" stroke-width="1.5"/>
+  <text x="230" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Where found</text>
+  <text x="230" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#0E7C86" text-anchor="start" xml:space="preserve">tls-legacy:443</text>
+  <text x="230" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Owner</text>
+  <text x="230" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#0E7C86" text-anchor="start" xml:space="preserve">Lab</text>
+  <text x="370" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">HOW DOES IT WORK?</text>
+  <rect x="366" y="46" width="230" height="224" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="378" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Primitive</text>
+  <text x="378" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">key-agree</text>
+  <text x="378" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Algorithm</text>
+  <text x="378" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">ECDH</text>
+  <text x="378" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Key size or curve</text>
+  <text x="378" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">X25519; P-256; P-384</text>
+  <text x="378" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Protocol</text>
+  <text x="378" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">TLS 1.2 and 1.3</text>
+  <text x="608" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">IS IT A PROBLEM?</text>
+  <rect x="604" y="46" width="196" height="224" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="616" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Quantum-vulnerable</text>
+  <text x="616" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">Yes</text>
+  <text x="616" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Notes</text>
+  <text x="616" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">No PQ group offered</text>
+</svg>

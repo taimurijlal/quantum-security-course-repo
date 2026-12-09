@@ -24,46 +24,19 @@ Scan the practice servers, record what cryptography they use in a simple **crypt
 
 A food label lists what's inside, so you can spot an allergen fast. A **bill of materials** does the same for a product. A **cryptographic bill of materials (CBOM)** lists the cryptography a system uses, so that when an algorithm becomes a problem, you can answer *"where do we use it?"* in minutes, not months.
 
-```text
-   +---------------------------------------------------------------+
-   | CBOM: TLS on tls-legacy                                       |
-   +---------------------------------------------------------------+
-   | Where:         tls-legacy, port 443                           |
-   | Used for:      key exchange (agreeing the secret key)         |
-   | Algorithm:     ECDH with X25519, P-256 or P-384               |
-   | Quantum-       YES: no post-quantum option offered            |
-   | vulnerable?                                                   |
-   | Found by:      testssl.sh, 6 Dec 2026                         |
-   +---------------------------------------------------------------+
-```
+![One entry in a CBOM: TLS on tls-legacy. Where: tls-legacy, port 443; Used for: key exchange (agreeing the secret key); Algorithm: ECDH with X25519, P-256 or P-384; Quantum-vulnerable?: YES: no post-quantum option offered; Found by: testssl.sh, 6 December 2026.](images/cbom-entry.svg)
 
 You'll fill in a table like this, with one row per thing you find.
 
 ### 2. How you'll build it
 
-```text
-  1. WHAT'S RUNNING?  -->  2. WHICH CRYPTO?  -->  3. WRITE IT DOWN  -->  4. SO WHAT?
-     Find the servers       Ask each one how       One row per item       5 findings,
-     and their open         it protects its        in the CBOM table      one sentence
-     ports                  connections                                   each
-     nmap (step 1)          testssl.sh and ssh     my_cbom.csv            (exercise)
-                            (steps 2-4)            (step 5)
-```
+![How you'll build the inventory. 1, what's running? Find the servers and their open ports with nmap (step 1). 2, which crypto? Ask each one how it protects its connections, with testssl.sh and ssh (steps 2 to 4). 3, write it down: one row per item in the CBOM table, my_cbom.csv (step 5). 4, so what? Write 5 findings, one sentence each (the exercise).](images/lab5-plan.svg)
 
 ### 3. Servers have numbered doors, called ports
 
 A server can offer several services at once. Each one listens on a numbered **port**, like a numbered door into a building. A **port scan** knocks on each door to see which ones open.
 
-```text
-           +-----------------------------+
-           |       SERVER: tls-pq        |
-           |                             |
-   knock-->| door 22  (SSH)    CLOSED    |   nothing answers
-   knock-->| door 443 (HTTPS)  OPEN      |   a website answers
-           +-----------------------------+
-
-   Common ports:  443 = websites (HTTPS, uses TLS)    22 = SSH
-```
+![Servers have numbered doors, called ports. A port scan knocks on each numbered door of a server. On tls-pq, door 22 (SSH) is closed and nothing answers; door 443 (HTTPS) is open and a website answers. Common ports: 443 for websites using TLS, 22 for SSH.](images/ports.svg)
 
 Knocking on someone else's doors without permission can be illegal, which is why this lab only scans the practice servers.
 
@@ -109,12 +82,12 @@ Files in this folder:
 nmap -Pn -p 22,443 tls-pq tls-legacy tls-good ssh-pq ssh-legacy
 ```
 
-```text
- nmap                          -> the port scanner
-   -Pn                         -> don't check first whether each server is up; just scan it
-   -p 22,443                   -> only knock on doors 22 and 443
-   tls-pq tls-legacy ...       -> the five practice servers
-```
+| Part of the command | What it does |
+|---|---|
+| `nmap` | The port scanner. |
+| `-Pn` | Don't check first whether each server is up; just scan it. |
+| `-p 22,443` | Only knock on doors 22 and 443. |
+| `tls-pq tls-legacy ...` | The five practice servers. |
 
 **Look for:** which servers have `443/tcp open` (websites) and which have `22/tcp open` (SSH). That's your list of systems to check.
 
@@ -148,29 +121,17 @@ testssl --quiet --color 0 -f tls-legacy:443
 testssl --quiet --color 0 -f tls-good:443
 ```
 
-```text
- testssl                -> the TLS checking tool
-   --quiet              -> skip the long banner at the start
-   --color 0            -> plain text, no colours
-   -f                   -> check forward secrecy, which lists the key exchange methods
-   tls-pq:443           -> the server and port to check
-```
+| Part of the command | What it does |
+|---|---|
+| `testssl` | The TLS checking tool. |
+| `--quiet` | Skip the long banner at the start. |
+| `--color 0` | Plain text, no colours. |
+| `-f` | Check forward secrecy, which lists the key exchange methods. |
+| `tls-pq:443` | The server and port to check. |
 
 Here's what a scan of `tls-pq` looks like, with the three lines that matter marked:
 
-```text
- Testing robust forward secrecy (FS) -- omitting Null Authentication/Encryption, 3DES, RC4
-
- FS is offered (OK)           TLS_AES_256_GCM_SHA384           <- cipher suites:
-                              TLS_CHACHA20_POLY1305_SHA256        how the data is
-                              TLS_AES_128_GCM_SHA256              encrypted (fine)
- KEMs offered                 X25519MLKEM768                   <- 1. POST-QUANTUM key
-                                                                     exchange offered
- Elliptic curves offered:     X25519                           <- 2. classical key
-                                                                     exchange offered
- TLS 1.3 sig_algs offered:    ML-DSA-65                        <- 3. how the server
-                                                                     proves who it is
-```
+![testssl.sh output for tls-pq, annotated. Cipher suites TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256 and TLS_AES_128_GCM_SHA256 show how the data is encrypted, which is fine. 'KEMs offered X25519MLKEM768' means post-quantum key exchange is offered. 'Elliptic curves offered: X25519' is the classical key exchange. 'TLS 1.3 sig_algs offered: ML-DSA-65' is how the server proves who it is. If there is no KEMs offered line, the server is classical only.](images/testssl-output.svg)
 
 **Look for:** the `KEMs offered` line. If it's there, the server offers post-quantum key exchange. **If there's no `KEMs offered` line at all, the server is classical only.** On `tls-legacy` and `tls-good`, that missing line is the finding.
 
@@ -184,12 +145,12 @@ To see only those lines, add `| grep -E "KEMs offered|Elliptic curves offered|si
 for h in ssh-pq ssh-legacy; do echo "$h:"; ssh -v student@$h exit 2>&1 | grep -E "kex: algorithm|Remote protocol"; done
 ```
 
-```text
- for h in ssh-pq ssh-legacy; do ... ; done  -> repeat for each server, calling it $h
- echo "$h:"                                 -> print the server's name as a heading
- ssh -v student@$h exit                     -> log in, report details, log out (Lab 2)
- | grep -E "kex: algorithm|Remote protocol" -> keep the key exchange and version lines
-```
+| Part of the command | What it does |
+|---|---|
+| `for h in ssh-pq ssh-legacy; do ... ; done` | Repeat for each server, calling it $h. |
+| `echo "$h:"` | Print the server's name as a heading. |
+| `ssh -v student@$h exit` | Log in, report details, log out (Lab 2). |
+| `\| grep -E "kex: algorithm\|Remote protocol"` | Keep the key exchange and version lines. |
 
 **Look for:** `mlkem768x25519-sha256` (post-quantum) or `curve25519-sha256` (classical), plus the server's software version, `OpenSSH_10.0p2`.
 
@@ -205,16 +166,7 @@ On your own computer, open `environment/work/lab05/my_cbom.csv` in Excel or Goog
 
 Here's how to read one row of the example. The columns fall into four groups:
 
-```text
-  WHAT IS IT?               WHERE?           HOW DOES IT WORK?             IS IT A PROBLEM?
-  +-----------------------+ +--------------+ +---------------------------+ +-----------------+
-  | bom-ref:              | | Where found: | | Primitive: key-agree      | | Quantum-        |
-  |   proto-tls-legacy    | |  tls-legacy: | | Algorithm: ECDH           | | vulnerable: Yes |
-  | Asset name:           | |  443         | | Key size or curve:        | |                 |
-  |   TLS on tls-legacy   | | Owner: Lab   | |   X25519; P-256; P-384    | | Notes: No PQ    |
-  | Asset type: protocol  | |              | | Protocol: TLS 1.2 and 1.3 | | group offered   |
-  +-----------------------+ +--------------+ +---------------------------+ +-----------------+
-```
+![One row of the CBOM, in four groups of columns. WHAT IS IT?: bom-ref proto-tls-legacy; Asset name TLS on tls-legacy; Asset type protocol. WHERE?: Where found tls-legacy:443; Owner Lab. HOW DOES IT WORK?: Primitive key-agree; Algorithm ECDH; Key size or curve X25519; P-256; P-384; Protocol TLS 1.2 and 1.3. IS IT A PROBLEM?: Quantum-vulnerable Yes; Notes No PQ group offered.](images/cbom-row.svg)
 
 | Column | What to write |
 |---|---|
@@ -230,19 +182,7 @@ A CBOM row is evidence. A **finding** turns it into a sentence a manager can act
 
 > **[System]** uses **[algorithm]** for **[purpose]**. This is **[quantum-vulnerable / post-quantum]** because **[reason]**. Suggested action: **[action]**.
 
-```text
-   "tls-legacy uses ECDH (X25519, P-256, P-384) for TLS key exchange.
-    \________/      \_________________________/     \______________/
-      SYSTEM                 ALGORITHM                  PURPOSE
-
-    This is quantum-vulnerable because no post-quantum group is offered.
-            \________________/         \______________________________/
-                 VERDICT                            REASON
-
-    Suggested action: upgrade to OpenSSL 3.5+ and enable X25519MLKEM768."
-                      \_______________________________________________/
-                                           ACTION
-```
+![A finding, part by part. tls-legacy (system) uses ECDH (X25519, P-256, P-384) (algorithm) for TLS key exchange (purpose). This is quantum-vulnerable (verdict) because no post-quantum group is offered (reason). Suggested action: upgrade to OpenSSL 3.5+ and enable X25519MLKEM768 (action).](images/finding-sentence.svg)
 
 ## Expected output
 
@@ -318,14 +258,13 @@ debug1: kex: algorithm: curve25519-sha256
 
 ## Reading your results
 
-```text
-  SERVER       KEY EXCHANGE                     POST-QUANTUM?   NOTE
-  tls-pq       X25519MLKEM768 (+ X25519)        YES             also an ML-DSA certificate
-  tls-legacy   X25519, P-256, P-384             NO              P-256 CA: affected in March (Lab 4)
-  tls-good     X25519, P-256, P-384             NO              passes Lab 4, still not PQ
-  ssh-pq       mlkem768x25519-sha256            YES
-  ssh-legacy   curve25519-sha256                NO              client shows a warning (Lab 2)
-```
+| Server | Key exchange | Post-quantum? | Note |
+|---|---|---|---|
+| `tls-pq` | `X25519MLKEM768` (and `X25519`) | **Yes** | Also has an ML-DSA certificate |
+| `tls-legacy` | `X25519`, `P-256`, `P-384` | **No** | P-256 CA: affected in March 2027 (Lab 4). |
+| `tls-good` | `X25519`, `P-256`, `P-384` | **No** | Passes Lab 4, but still not post-quantum |
+| `ssh-pq` | `mlkem768x25519-sha256` | **Yes** | |
+| `ssh-legacy` | `curve25519-sha256` | **No** | The client shows a warning (Lab 2). |
 
 - **`KEMs offered: X25519MLKEM768`** = post-quantum key exchange is available. No "KEMs offered" line = classical only.
 - `tls-good` passes the Chrome P-256 CA check (Lab 4) but is still **not** post-quantum for key exchange. "Not affected by March 2027" and "quantum-safe" are different questions.
@@ -334,17 +273,7 @@ debug1: kex: algorithm: curve25519-sha256
 
 ### CSV or JSON? The same inventory, two formats
 
-```text
-   cbom_example.csv                         cbom_example.json
-   for people                               for tools
-   +----------------------------------+     +-----------------------------------+
-   | Asset name | Primitive | Q-vuln. |     | "name": "ECDH X25519",            |
-   |------------|-----------|---------|     | "primitive": "key-agree",         |
-   | TLS on ... | key-agree | Yes     |     | "nistQuantumSecurityLevel": 0     |
-   +----------------------------------+     +-----------------------------------+
-   Open in Excel. Easy to fill in           The CycloneDX 1.6 standard. Scanners,
-   and share with managers.                 asset tools and vendors can read it.
-```
+![The same inventory in two formats: CSV for people, JSON for tools. cbom_example.csv is a table you open in Excel; it is easy to fill in and share with managers. cbom_example.json holds the same findings in the CycloneDX 1.6 standard, which scanners, asset tools and vendors can read. You only need the CSV for this course.](images/csv-vs-json.svg)
 
 You only need the CSV for this course. The JSON shows what a real, machine-readable CBOM looks like.
 

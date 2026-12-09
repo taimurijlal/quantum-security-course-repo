@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" role="img" aria-labelledby="t d">
+  <title id="t">Your two practice chains, side by side</title>
+  <desc id="d">tls-legacy: root Lab P-384 Root CA on P-384, fine; intermediate Lab P-256 Intermediate CA on P-256, blocked; leaf tls-legacy on P-256, not checked. Verdict: affected, blocked from 15 March 2027. tls-good: root on P-384, fine; intermediate Lab P-384 Intermediate CA on P-384, fine; leaf on P-256, not checked. Verdict: not affected.</desc>
+  <defs><marker id="e-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker><marker id="s-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="418.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <text x="220" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="bold" fill="#1F2328" text-anchor="middle" xml:space="preserve">tls-legacy</text>
+  <rect x="60" y="48" width="320" height="68" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="74" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">ROOT</text>
+  <text x="74" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Lab P-384 Root CA</text>
+  <text x="366" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">P-384</text>
+  <text x="366" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="end" xml:space="preserve">ok</text>
+  <line x1="220" y1="116" x2="220" y2="138" stroke="#818B98" stroke-width="1.5" marker-end="url(#e-grey)"/>
+  <rect x="60" y="140" width="320" height="68" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="74" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">INTERMEDIATE</text>
+  <text x="74" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Lab P-256 Intermediate CA</text>
+  <text x="366" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">P-256</text>
+  <text x="366" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#CF222E" text-anchor="end" xml:space="preserve">BLOCKED</text>
+  <line x1="220" y1="208" x2="220" y2="230" stroke="#818B98" stroke-width="1.5" marker-end="url(#e-grey)"/>
+  <rect x="60" y="232" width="320" height="68" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="74" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">LEAF</text>
+  <text x="74" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">tls-legacy</text>
+  <text x="366" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">P-256</text>
+  <text x="366" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#59636E" text-anchor="end" xml:space="preserve">not checked</text>
+  <rect x="60" y="330" width="320" height="52" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="220" y="362" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="middle" xml:space="preserve">AFFECTED: blocked from 15 March 2027</text>
+  <text x="600" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="bold" fill="#1F2328" text-anchor="middle" xml:space="preserve">tls-good</text>
+  <rect x="440" y="48" width="320" height="68" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="454" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">ROOT</text>
+  <text x="454" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Lab P-384 Root CA</text>
+  <text x="746" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">P-384</text>
+  <text x="746" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="end" xml:space="preserve">ok</text>
+  <line x1="600" y1="116" x2="600" y2="138" stroke="#818B98" stroke-width="1.5" marker-end="url(#e-grey)"/>
+  <rect x="440" y="140" width="320" height="68" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="454" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">INTERMEDIATE</text>
+  <text x="454" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Lab P-384 Intermediate CA</text>
+  <text x="746" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">P-384</text>
+  <text x="746" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="end" xml:space="preserve">ok</text>
+  <line x1="600" y1="208" x2="600" y2="230" stroke="#818B98" stroke-width="1.5" marker-end="url(#e-grey)"/>
+  <rect x="440" y="232" width="320" height="68" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="454" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#59636E" text-anchor="start" xml:space="preserve">LEAF</text>
+  <text x="454" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">tls-good</text>
+  <text x="746" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="end" xml:space="preserve">P-256</text>
+  <text x="746" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#59636E" text-anchor="end" xml:space="preserve">not checked</text>
+  <rect x="440" y="330" width="320" height="52" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="600" y="362" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1A7F37" text-anchor="middle" xml:space="preserve">NOT AFFECTED</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" role="img" aria-labelledby="t d">
+  <title id="t">A certificate chain is a chain of signatures</title>
+  <desc id="d">The root CA, for example ISRG Root X2, is already in your computer's trust store and is usually not sent by the website. It signs the intermediate CA, for example Let's Encrypt E7, which the website sends and which does the day-to-day signing. The intermediate signs the leaf: the website's own certificate, for example example.com, which names the site.</desc>
+  <defs><marker id="e-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker><marker id="s-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="398.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <rect x="30" y="22" width="380" height="76" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+  <text x="220.0" y="55.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#8250DF" text-anchor="middle" xml:space="preserve">ROOT CA</text>
+  <text x="220.0" y="75.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">e.g. ISRG Root X2</text>
+  <text x="440" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Already on your computer, in the</text>
+  <text x="440" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">trust store. Usually NOT sent by the site.</text>
+  <line x1="220" y1="98" x2="220" y2="148" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <text x="236" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve" font-style="italic">signs</text>
+  <rect x="30" y="150" width="380" height="76" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="220.0" y="183.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0969DA" text-anchor="middle" xml:space="preserve">INTERMEDIATE CA</text>
+  <text x="220.0" y="203.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">e.g. Let's Encrypt E7</text>
+  <text x="440" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Sent by the website. Does the day-to-day</text>
+  <text x="440" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">signing, so the root can stay offline.</text>
+  <line x1="220" y1="226" x2="220" y2="276" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <text x="236" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve" font-style="italic">signs</text>
+  <rect x="30" y="278" width="380" height="76" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="220.0" y="311.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">LEAF</text>
+  <text x="220.0" y="331.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">the website's own certificate, e.g. example.com</text>
+  <text x="440" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Sent by the website.</text>
+  <text x="440" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">Names the site.</text>
+  <rect x="18" y="140" width="404" height="246" rx="8" fill="none" stroke="#0969DA" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="30" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0969DA" text-anchor="start" xml:space="preserve">sent by the website</text>
+</svg>

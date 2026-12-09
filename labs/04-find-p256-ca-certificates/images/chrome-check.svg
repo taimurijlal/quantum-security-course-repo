@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="t d">
+  <title id="t">What Chrome and Edge check from 15 March 2027</title>
+  <desc id="d">If the root CA's key is on P-256, the whole chain is blocked. If the intermediate CA's key is on P-256, the whole chain is blocked. The leaf's key is not checked yet. So the question is: is any CA in my chain on P-256?</desc>
+  <defs><marker id="e-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker><marker id="s-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="258.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <rect x="30" y="22" width="220" height="48" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+  <text x="140.0" y="50.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#8250DF" text-anchor="middle" xml:space="preserve">ROOT CA</text>
+  <line x1="252" y1="46" x2="300" y2="46" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <text x="312" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">key on P-256</text>
+  <line x1="430" y1="46" x2="478" y2="46" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <rect x="486" y="22" width="304" height="48" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="638" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="middle" xml:space="preserve">BLOCKED: the whole chain</text>
+  <rect x="30" y="86" width="220" height="48" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="140.0" y="114.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0969DA" text-anchor="middle" xml:space="preserve">INTERMEDIATE CA</text>
+  <line x1="252" y1="110" x2="300" y2="110" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <text x="312" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">key on P-256</text>
+  <line x1="430" y1="110" x2="478" y2="110" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <rect x="486" y="86" width="304" height="48" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="638" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="middle" xml:space="preserve">BLOCKED: the whole chain</text>
+  <rect x="30" y="150" width="220" height="48" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="140.0" y="178.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">LEAF</text>
+  <line x1="252" y1="174" x2="300" y2="174" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <text x="312" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">key on P-256</text>
+  <line x1="430" y1="174" x2="478" y2="174" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <rect x="486" y="150" width="304" height="48" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="638" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">not checked (yet)</text>
+  <text x="410" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" xml:space="preserve"><tspan fill="#1F2328" font-weight="normal">The question this lab answers: </tspan><tspan fill="#1F2328" font-weight="bold">is any CA in my chain on P-256?</tspan></text>
+</svg>

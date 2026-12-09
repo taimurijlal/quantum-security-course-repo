@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-labelledby="t d">
+  <title id="t">Key share sizes: classical X25519 versus hybrid X25519MLKEM768</title>
+  <desc id="d">Classical X25519: client and server key shares are 32 bytes each. Hybrid X25519MLKEM768: the client key share is 1,216 bytes, made of a 1,184-byte ML-KEM-768 public key plus the 32-byte X25519 key; the server key share is 1,120 bytes, made of a 1,088-byte ML-KEM-768 ciphertext plus 32 bytes of X25519.</desc>
+  <defs></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="298.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <text x="20" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">Classical X25519</text>
+  <text x="20" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">Hybrid X25519MLKEM768</text>
+  <text x="188" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="end" xml:space="preserve">client key share</text>
+  <rect x="200" y="64" width="13.157894736842104" height="22" rx="3" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="223.1578947368421" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">32 bytes</text>
+  <text x="188" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="end" xml:space="preserve">server key share</text>
+  <rect x="200" y="100" width="13.157894736842104" height="22" rx="3" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="223.1578947368421" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">32 bytes</text>
+  <text x="188" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="end" xml:space="preserve">client key share</text>
+  <rect x="200" y="186" width="486.84210526315786" height="22" rx="3" fill="#1A7F37" stroke="#1A7F37" stroke-width="1.5"/>
+  <rect x="686.8421052631579" y="186" width="13.157894736842104" height="22" rx="3" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="710.0" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">1,216 bytes</text>
+  <text x="208" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1A7F37" text-anchor="start" xml:space="preserve">ML-KEM-768 public key: 1,184</text>
+  <text x="696.0" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0969DA" text-anchor="end" xml:space="preserve">+ X25519: 32</text>
+  <text x="188" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#59636E" text-anchor="end" xml:space="preserve">server key share</text>
+  <rect x="200" y="250" width="447.36842105263156" height="22" rx="3" fill="#1A7F37" stroke="#1A7F37" stroke-width="1.5"/>
+  <rect x="647.3684210526316" y="250" width="13.157894736842104" height="22" rx="3" fill="#0969DA" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="670.5263157894736" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">1,120 bytes</text>
+  <text x="208" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1A7F37" text-anchor="start" xml:space="preserve">ML-KEM-768 ciphertext: 1,088</text>
+  <text x="656.5263157894736" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0969DA" text-anchor="end" xml:space="preserve">+ X25519: 32</text>
+</svg>

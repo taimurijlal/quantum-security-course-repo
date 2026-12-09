@@ -22,24 +22,7 @@ A **tabletop exercise** is a practice run of an emergency, done on paper around 
 
 You met this timeline in the lecture. These are the organisations whose words count as **official sources** in this lab:
 
-```text
- 30 Nov   Lattice research papers   A theoretical attack on the maths behind ML-KEM and
-                                    ML-DSA, at an impractical cost. Unrelated to 2 Dec.
-
-  2 Dec   NSA                       "Immediately accelerate" the move to post-quantum
-                                    cryptography. Lists 6 actions (Step 3 below).
-          NSA + CISA + ONCD         AI companies disclosed discoveries that affect some
-          (joint statement)         cryptography in use. No immediate, widespread threat.
-                                    The affected algorithms are NOT named.
-
-  3 Dec   Chrome                    Blocks P-256 CA certificate chains from 15 Mar 2027.
-          NIST                      Confident its post-quantum standards are sound.
-
-  4 Dec   Microsoft Edge            Same P-256 CA change, same date.
-
-  5 Dec   OpenAI + Anthropic        The weaknesses are in underlying maths. NIST's
-                                    post-quantum standards are not affected.
-```
+![Who said what, 30 November to 5 December 2026. 30 Nov Lattice research papers: A theoretical attack on the maths behind ML-KEM and ML-DSA, at an impractical cost. Unrelated to 2 Dec. 2 Dec NSA: "Immediately accelerate" the move to post-quantum cryptography. Lists 6 actions (step 3).  NSA + CISA + ONCD (joint statement): AI companies disclosed discoveries affecting some cryptography in use. No immediate, widespread threat.  : The affected algorithms are NOT named. 3 Dec Chrome: Blocks P-256 CA certificate chains from 15 March 2027.  NIST: Confident its post-quantum standards are sound. 4 Dec Microsoft Edge: Same P-256 CA change, same date. 5 Dec OpenAI + Anthropic: The weaknesses are in underlying maths. NIST's post-quantum standards are not affected.](images/week-timeline.svg)
 
 | Name | Who they are |
 |---|---|
@@ -51,47 +34,13 @@ You met this timeline in the lecture. These are the organisations whose words co
 
 ### 2. Fact or speculation? One test
 
-```text
-               A claim you heard this week
-                             |
-                             v
-     +-----------------------------------------------+
-     | Can you point to an OFFICIAL SOURCE that says |
-     | this, in those words? (see Before you start)  |
-     +-----------------------------------------------+
-              |                           |
-             YES                          NO
-              |                           |
-              v                           v
-     +-----------------+        +----------------------+
-     |      FACT       |        |     SPECULATION      |
-     | Use it to make  |        | Write it down, but   |
-     | decisions.      |        | don't act on it.     |
-     +-----------------+        +----------------------+
-```
+![Fact or speculation? One test. For each claim you heard this week, ask: can you point to an official source that says this, in those words? If yes, it is a fact: use it to make decisions. If no, it is speculation: write it down, but don't act on it.](images/fact-or-speculation.svg)
 
 A news headline, a vendor blog or a social media post is **not** an official source, even if it quotes one. Check the original.
 
 ### 3. How the 45 minutes run
 
-```text
- minute
-    0  +--  Step 1  Separate fact from speculation  (10 min)
-       |
-   10  +--  Step 2  Name an owner                   (2 min)
-       |
-   12  +--  Step 3  Choose your first 3 actions     (10 min)
-       |
-   22  +--  Step 4  List 5 vendors to contact       (5 min)
-       |
-   27  +--  Step 5  Draft the board message         (10 min)
-       |
-   37  +--  Step 6  Estimate the budget             (5 min)
-       |
-   42  +--  Step 7  Debrief                         (3 min)
-       |
-   45  +--  Done: a one-page response_template.md
-```
+![How the 45 minutes run. Step 1, Separate fact from speculation: minute 0 to 10 (10 minutes); Step 2, Name an owner: minute 10 to 12 (2 minutes); Step 3, Choose your first 3 actions: minute 12 to 22 (10 minutes); Step 4, List 5 vendors to contact: minute 22 to 27 (5 minutes); Step 5, Draft the board message: minute 27 to 37 (10 minutes); Step 6, Estimate the budget: minute 37 to 42 (5 minutes); Step 7, Debrief: minute 42 to 45 (3 minutes)](images/timetable.svg)
 
 Running it with a team? [`facilitator_notes.md`](facilitator_notes.md) has a version of this timetable with 5 minutes at the start to read the scenario aloud, and shorter steps later on.
 
@@ -144,37 +93,13 @@ The template quotes the NSA's exact words, which are written for government tech
 
 Turn each action into a sentence with **a verb, an owner and a date**:
 
-```text
-   WEAK:     "Inventory our crypto."
-
-   STRONG:   WHO        Head of Security Architecture
-             DOES WHAT  lists the encryption used by our 20 most critical systems
-             BY WHEN    by 31 January 2027
-```
+![Turn each action into who does what by when. Weak: 'Inventory our crypto.' Strong: who, Head of Security Architecture; does what, lists the encryption used by our 20 most critical systems; by when, by 31 January 2027.](images/weak-vs-strong-action.svg)
 
 ### Step 4. List 5 vendors to contact (5 min)
 
 Choose the 5 vendors whose cryptography **you can't change yourself**. Only they can upgrade it, so they need to hear from you.
 
-```text
-                          +-------------------+
-                          | YOUR ORGANISATION |
-                          +-------------------+
-                                    |
-        +-------------+-------------+-------------+-------------+
-        |             |             |             |             |
-        v             v             v             v             v
-   +---------+   +---------+   +---------+   +---------+   +---------+
-   |   CDN   |   |  Cloud  |   | Firewall|   | Identity|   |  Device |
-   |         |   | provider|   |  / VPN  |   | provider|   |  maker  |
-   +---------+   +---------+   +---------+   +---------+   +---------+
-   Serves        Hosts your    Protects      Handles       Signs the
-   your web-     systems and   links         staff         firmware in
-   site and      stored data   between       sign-ins      your devices
-   holds its                   sites and
-   certificate                 home
-                               workers
-```
+![Five kinds of vendor whose cryptography you can't change yourself. Your organisation depends on: CDN, which serves your website and often holds its certificate; Cloud provider, which hosts your systems and stored data; Firewall / VPN, which protects links between sites and home workers; Identity provider, which runs staff sign-in and single sign-on; Device maker, which signs the firmware in your devices.](images/vendors.svg)
 
 - A **CDN** (content delivery network), such as Cloudflare or Akamai, delivers your website to visitors. It often holds your site's certificate for you.
 - An **identity provider**, such as Microsoft Entra ID or Okta, runs staff sign-in and single sign-on.
@@ -185,21 +110,7 @@ For each vendor, write the **one question** you'll ask. For example: *"When will
 
 Exactly 5 sentences. Boards have little time and no cryptography background, so each sentence has one job:
 
-```text
-  1. FACTS    What actually happened, from official sources only.
-                 |
-                 v
-  2. IMPACT   What it means for us, in business terms.
-                 |
-                 v
-  3. PLAN     What we are doing about it, and by when.
-                 |
-                 v
-  4. ASK      The one decision or resource we need from the board.
-                 |
-                 v
-  5. (your choice) One more sentence for whichever part needs it most.
-```
+![The 5-sentence board message. Sentence 1, FACTS: What actually happened, from official sources only. Sentence 2, IMPACT: What it means for us, in business terms. Sentence 3, PLAN: What we are doing about it, and by when. Sentence 4, ASK: The one decision or resource we need from the board. Sentence 5, YOUR CHOICE: One more sentence for whichever part needs it most.](images/board-message.svg)
 
 Avoid words like "broken", "catastrophic" or "quantum computers are here". The official sources don't say any of those things.
 

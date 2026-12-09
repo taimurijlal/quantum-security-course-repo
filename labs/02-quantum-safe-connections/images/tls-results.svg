@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330" role="img" aria-labelledby="t d">
+  <title id="t">Steps 1 and 2: the same three questions, two different answers</title>
+  <desc id="d">tls-pq: key agreed with X25519MLKEM768, a hybrid that is safe from harvest now, decrypt later; the server proves who it is with mldsa65, the post-quantum ML-DSA signature; the certificate check returns 0 (ok). tls-legacy: key agreed with X25519 only, which is classical, so recorded traffic is at risk later; the signature is ecdsa_secp256r1_sha256, ECDSA on the P-256 curve, classical; the certificate check also returns 0 (ok).</desc>
+  <defs></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="328.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <text x="345" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1A7F37" text-anchor="middle" xml:space="preserve">tls-pq (post-quantum)</text>
+  <text x="640" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="middle" xml:space="preserve">tls-legacy (classical)</text>
+  <text x="20" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">How was the key</text>
+  <text x="20" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">agreed?</text>
+  <rect x="200" y="56" width="290" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="212" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Negotiated TLS1.3 group:</text>
+  <text x="212" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">X25519MLKEM768</text>
+  <text x="212" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">hybrid: safe from harvest now, decrypt later</text>
+  <rect x="495" y="56" width="290" height="80" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="507" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Peer Temp Key:</text>
+  <text x="507" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">X25519, 253 bits</text>
+  <text x="507" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">classical: recorded traffic is at risk later</text>
+  <text x="20" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">How did the server</text>
+  <text x="20" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">prove who it is?</text>
+  <rect x="200" y="148" width="290" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="212" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Peer signature type:</text>
+  <text x="212" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">mldsa65</text>
+  <text x="212" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">ML-DSA: post-quantum signature</text>
+  <rect x="495" y="148" width="290" height="80" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="507" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Peer signature type:</text>
+  <text x="507" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">ecdsa_secp256r1_sha256</text>
+  <text x="507" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">ECDSA on the P-256 curve, classical</text>
+  <text x="20" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">Did the certificate</text>
+  <text x="20" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">check out?</text>
+  <rect x="200" y="240" width="290" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="212" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Verify return code:</text>
+  <text x="212" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">0 (ok)</text>
+  <text x="212" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">yes</text>
+  <rect x="495" y="240" width="290" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="507" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Verify return code:</text>
+  <text x="507" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">0 (ok)</text>
+  <text x="507" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">yes</text>
+</svg>

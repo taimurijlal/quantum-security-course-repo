@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="210" viewBox="0 0 820 210" role="img" aria-labelledby="t d">
+  <title id="t">X25519MLKEM768 is X25519 plus ML-KEM-768</title>
+  <desc id="d">The hybrid X25519MLKEM768 runs two key exchanges side by side: X25519, classical and well tested, and ML-KEM-768, the post-quantum NIST standard FIPS 203. An attacker has to break both to read the traffic.</desc>
+  <defs></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="208.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <rect x="30" y="40" width="200" height="100" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="130.0" y="75.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">X25519</text>
+  <text x="130.0" y="95.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">classical,</text>
+  <text x="130.0" y="115.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">well tested</text>
+  <text x="262" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">+</text>
+  <rect x="295" y="40" width="200" height="100" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="395.0" y="75.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1A7F37" text-anchor="middle" xml:space="preserve">ML-KEM-768</text>
+  <text x="395.0" y="95.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">post-quantum,</text>
+  <text x="395.0" y="115.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">NIST FIPS 203</text>
+  <text x="527" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">=</text>
+  <rect x="560" y="40" width="230" height="100" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+  <text x="675.0" y="75.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0969DA" text-anchor="middle" xml:space="preserve">X25519MLKEM768</text>
+  <text x="675.0" y="95.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">the hybrid your</text>
+  <text x="675.0" y="115.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1F2328" text-anchor="middle" xml:space="preserve">browser already uses</text>
+  <text x="410" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="middle" xml:space="preserve">An attacker has to break BOTH to read the traffic.</text>
+</svg>

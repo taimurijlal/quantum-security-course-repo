@@ -24,37 +24,13 @@ From **15 March 2027**, Chrome and Edge will block certificates whose chain incl
 
 You met this on the slide *Certificate Chains: What Changes On 15 March*. A website's certificate is its ID card. Your browser trusts it because it was signed by a **certificate authority (CA)**, and that CA was signed by another CA your browser already trusts.
 
-```text
-  +--------------------------------+
-  | ROOT CA                        |   Already on your computer, in the
-  | e.g. "ISRG Root X2"            |   browser's TRUST STORE.
-  +--------------------------------+   Usually NOT sent by the website.
-                  |
-                  | signs
-                  v
-  +--------------------------------+
-  | INTERMEDIATE CA                |   Sent by the website.
-  | e.g. "Let's Encrypt E7"        |   Does the day-to-day signing,
-  +--------------------------------+   so the root can stay offline.
-                  |
-                  | signs
-                  v
-  +--------------------------------+
-  | LEAF: the website's own        |   Sent by the website.
-  | certificate, e.g. example.com  |   Names the site.
-  +--------------------------------+
-```
+![A certificate chain is a chain of signatures. The root CA, for example ISRG Root X2, is already in your computer's trust store and is usually not sent by the website. It signs the intermediate CA, for example Let's Encrypt E7, which the website sends and which does the day-to-day signing. The intermediate signs the leaf: the website's own certificate, for example example.com, which names the site.](images/certificate-chain.svg)
 
 Every certificate in the chain contains a **public key**, and each key uses an algorithm. For most websites today that's ECDSA on an elliptic curve, such as **P-256** or **P-384**, or RSA.
 
 ### 2. What Chrome and Edge check from 15 March 2027
 
-```text
-                       Key on P-256?      Blocked?
-  ROOT CA          ->  yes           ->   YES, the whole chain is blocked
-  INTERMEDIATE CA  ->  yes           ->   YES, the whole chain is blocked
-  LEAF             ->  yes           ->   no (leaf keys aren't checked, yet)
-```
+![What Chrome and Edge check from 15 March 2027. If the root CA's key is on P-256, the whole chain is blocked. If the intermediate CA's key is on P-256, the whole chain is blocked. The leaf's key is not checked yet. So the question is: is any CA in my chain on P-256?](images/chrome-check.svg)
 
 So the question this lab answers is: **"Is any CA in my chain (the intermediate or the root) on P-256?"**
 
@@ -91,13 +67,7 @@ Different tools use different names for the same curve. Treat each row as one th
 
 ### What you'll do
 
-```text
-  1. DOWNLOAD     2. SPLIT        3. READ          4. FIND THE      5. DECIDE
-  the chain  -->  it into    -->  each key   -->   ROOT and its -->  Is any CA
-  the server      one file        type             key type          on P-256?
-  sends           per cert
-  (step 1)        (step 2)        (steps 3-4)      (steps 5, 7-8)
-```
+![What you'll do in this lab. 1, download the chain the server sends (step 1). 2, split it into one file per certificate (step 2). 3, read each key type (steps 3 and 4). 4, find the root and its key type (steps 5, 7 and 8). 5, decide: is any CA on P-256?](images/lab4-plan.svg)
 
 You do this twice: first for `tls-legacy`, then for `tls-good` (step 6).
 
@@ -112,15 +82,15 @@ mkdir -p ~/work/lab04/legacy && cd ~/work/lab04/legacy
 openssl s_client -connect tls-legacy:443 -showcerts </dev/null > chain.txt
 ```
 
-```text
- mkdir -p ~/work/lab04/legacy     -> make a folder (~/work is shared with your computer)
- cd ~/work/lab04/legacy           -> go into it
- openssl s_client                 -> connect like a browser (as in Lab 2)
-   -connect tls-legacy:443        -> to the server tls-legacy, on the web port
-   -showcerts                     -> print EVERY certificate the server sends
-   </dev/null                     -> send nothing, so it disconnects straight away
-   > chain.txt                    -> save the output into the file chain.txt
-```
+| Part of the command | What it does |
+|---|---|
+| `mkdir -p ~/work/lab04/legacy` | Make a folder (~/work is shared with your computer). |
+| `cd ~/work/lab04/legacy` | Go into it. |
+| `openssl s_client` | Connect like a browser (as in Lab 2). |
+| `-connect tls-legacy:443` | To the server tls-legacy, on the web port. |
+| `-showcerts` | Print EVERY certificate the server sends. |
+| `</dev/null` | Send nothing, so it disconnects straight away. |
+| `> chain.txt` | Save the output into the file chain.txt. |
 
 **You'll see some `verify error` lines on screen. That's expected.** This time we didn't give `-CAfile`, so the toolbox doesn't trust the lab's test root. It doesn't stop the download.
 
@@ -133,26 +103,7 @@ csplit -s -z -f cert- chain.txt '/BEGIN CERTIFICATE/' '{*}'
 ls cert-*
 ```
 
-```text
-   chain.txt                                   after csplit
-  +-----------------------------------------+
-  | CONNECTED(00000003)                     |   ->   cert-00   connection details,
-  | Certificate chain                       |                  NOT a certificate
-  |  0 s:CN=tls-legacy ...   <- summary     |
-  |    a:PKEY: ...              of cert 0   |
-  +-----------------------------------------+
-  | -----BEGIN CERTIFICATE-----             |   ->   cert-01   the LEAF
-  |   ... certificate 0, the leaf ...       |
-  | -----END CERTIFICATE-----               |
-  |  1 s:CN=Lab P-256 Inter... <- summary   |
-  |    a:PKEY: ...              of cert 1   |
-  +-----------------------------------------+
-  | -----BEGIN CERTIFICATE-----             |   ->   cert-02   the INTERMEDIATE CA
-  |   ... certificate 1, the intermediate   |
-  | -----END CERTIFICATE-----               |
-  | Server certificate ... (more details)   |
-  +-----------------------------------------+
-```
+![What csplit does to chain.txt. chain.txt holds the connection details and a summary of certificate 0, then certificate 0 (the leaf) followed by a summary of certificate 1, then certificate 1 (the intermediate) followed by more connection details. csplit cuts the file before each BEGIN CERTIFICATE line, making cert-00 (connection details, not a certificate), cert-01 (the leaf) and cert-02 (the intermediate CA).](images/csplit.svg)
 
 **Look for:** `cert-00  cert-01  cert-02`.
 
@@ -164,13 +115,13 @@ ls cert-*
 for c in cert-*; do openssl x509 -in "$c" -noout -subject -text 2>/dev/null | grep -E "subject=|Public Key Algorithm|NIST CURVE"; done
 ```
 
-```text
- for c in cert-*; do ... ; done   -> repeat the command for each file cert-00, cert-01, ...
- openssl x509 -in "$c"            -> read the certificate in that file
-   -noout -subject -text          -> print its name and details (not the raw PEM)
-   2>/dev/null                    -> hide error messages (cert-00 isn't a certificate)
- | grep -E "A|B|C"                -> only show lines containing A, B or C
-```
+| Part of the command | What it does |
+|---|---|
+| `for c in cert-*; do ... ; done` | Repeat the command for each file cert-00, cert-01, ... |
+| `openssl x509 -in "$c"` | Read the certificate in that file. |
+| `-noout -subject -text` | Print its name and details (not the raw PEM). |
+| `2>/dev/null` | Hide error messages (cert-00 isn't a certificate). |
+| `\| grep -E "A\|B\|C"` | Only show lines containing A, B or C. |
 
 **`cert-00` prints nothing. That's expected.** It's the connection details, not a certificate.
 
@@ -215,16 +166,7 @@ grep " i:" chain.txt | tail -1
 
 Chrome checks the root too, so you need its key type. The root lives in a trust store, not in `chain.txt`:
 
-```text
-   chain.txt (from the server)          trust store (on the computer)
-   +-------------------------+          +---------------------------+
-   | 0  leaf                 |          | ...                       |
-   | 1  intermediate         |          | Lab P-384 Root CA         | <- step 7
-   |    i: Lab P-384 Root CA | ------>  | ISRG Root X2              | <- step 8
-   +-------------------------+   look   | ... 148 roots in all      |
-     names the root,               up   +---------------------------+
-     but doesn't include it        by name
-```
+![The root is named in chain.txt but not included in it. The last i: (issuer) line in chain.txt names the root, for example Lab P-384 Root CA. The root itself is in the trust store on the computer, which holds about 150 roots. Look it up there by name: step 7 for the lab's test root, step 8 for a real root such as ISRG Root X2.](images/trust-store-lookup.svg)
 
 ### Step 7. Lab servers: look up the lab's test root
 
@@ -302,47 +244,16 @@ subject=C=US, O=Internet Security Research Group, CN=ISRG Root X2
 
 ### How to read the step 4 summary
 
-```text
-  0 s:CN=tls-legacy, O=Quantum Security Labs TEST ONLY
-  |  \___________________________________________/
-  |        subject: whose certificate this is
-  |
-  +-- position in the chain: 0 = leaf, 1 = intermediate, and so on
-
-    a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
-            \_/  \________/   \______________________/
-             |        |                  |
-             |        |                  +-- how its issuer signed it
-             |        +-- the curve: prime256v1 = P-256
-             +-- EC = elliptic-curve key
-
-    i:CN=Lab P-384 Root CA (TEST ONLY), ...
-      \_________________________________/
-         issuer: who signed it. The last i: line names the root.
-```
+![How to read the step 4 summary lines. ' 0 s:CN=tls-legacy, O=...': 0 is the position in the chain (0 is the leaf, 1 the intermediate); s: is the subject, whose certificate this is. 'a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256': EC means an elliptic-curve key; prime256v1 is the curve, the same as P-256; sigalg is how its issuer signed it. 'i:CN=Lab P-384 Root CA ...': the issuer, who signed it. The last i: line names the root.](images/read-summary.svg)
 
 ### Your two chains, side by side
 
-```text
-              tls-legacy                       tls-good
-
-  ROOT        Lab P-384 Root CA                Lab P-384 Root CA
-              P-384           ok               P-384           ok
-                |                                |
-  INTER-      Lab P-256 Intermediate CA        Lab P-384 Intermediate CA
-  MEDIATE     P-256           BLOCKED          P-384           ok
-                |                                |
-  LEAF        tls-legacy                       tls-good
-              P-256           not checked      P-256           not checked
-
-  VERDICT     AFFECTED: blocked from           NOT AFFECTED
-              15 March 2027
-```
+![Your two practice chains, side by side. tls-legacy: root Lab P-384 Root CA on P-384, fine; intermediate Lab P-256 Intermediate CA on P-256, blocked; leaf tls-legacy on P-256, not checked. Verdict: affected, blocked from 15 March 2027. tls-good: root on P-384, fine; intermediate Lab P-384 Intermediate CA on P-384, fine; leaf on P-256, not checked. Verdict: not affected.](images/chains-compared.svg)
 
 | Chain | Leaf | Intermediate | Root | Blocked by Chrome/Edge from 15 Mar 2027? |
 |---|---|---|---|---|
 | `tls-legacy` | P-256 | **P-256** | P-384 | **Yes**: a CA key in the chain is P-256 |
-| `tls-good` | P-256 | P-384 | P-384 | **No**: the leaf is P-256, but leaf keys aren't checked (yet) |
+| `tls-good` | P-256 | P-384 | P-384 | **No**: the leaf is P-256, but leaf keys aren't checked (yet). |
 
 - Look at the **CA** lines (position 1 and above, plus the root), not just the leaf.
 - `prime256v1` in the `a:PKEY` line means the same as `NIST CURVE: P-256`.

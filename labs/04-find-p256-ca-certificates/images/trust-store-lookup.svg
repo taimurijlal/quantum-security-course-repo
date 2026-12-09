@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-labelledby="t d">
+  <title id="t">The root is named in chain.txt but not included in it</title>
+  <desc id="d">The last i: (issuer) line in chain.txt names the root, for example Lab P-384 Root CA. The root itself is in the trust store on the computer, which holds about 150 roots. Look it up there by name: step 7 for the lab's test root, step 8 for a real root such as ISRG Root X2.</desc>
+  <defs><marker id="e-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BF8700"/></marker><marker id="s-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BF8700"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="298.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <text x="30" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">chain.txt (from the server)</text>
+  <rect x="30" y="48" width="330" height="150" rx="6" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="48" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">0  leaf</text>
+  <text x="48" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">1  intermediate</text>
+  <rect x="40" y="126" width="310" height="34" rx="4" fill="#FFF8C5" stroke="#BF8700" stroke-width="1.5"/>
+  <text x="48" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#9A6700" text-anchor="start" xml:space="preserve">i: Lab P-384 Root CA</text>
+  <text x="48" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">names the root, but doesn't include it</text>
+  <line x1="362" y1="143" x2="478" y2="143" stroke="#BF8700" stroke-width="2.2" marker-end="url(#e-amber)"/>
+  <text x="420" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9A6700" text-anchor="middle" xml:space="preserve">look up</text>
+  <text x="420" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9A6700" text-anchor="middle" xml:space="preserve">by name</text>
+  <text x="486" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start" xml:space="preserve">trust store (on the computer)</text>
+  <rect x="486" y="48" width="304" height="210" rx="6" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+  <text x="506" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">...</text>
+  <rect x="496" y="94" width="284" height="30" rx="4" fill="#FFFFFF" stroke="#8250DF" stroke-width="1.5"/>
+  <rect x="714" y="99" width="66.38400000000001" height="21" rx="10.5" fill="#FBEFFF" stroke="#8250DF" stroke-width="1"/>
+  <text x="747.192" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8250DF" text-anchor="middle" xml:space="preserve">step 7</text>
+  <text x="506" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#8250DF" text-anchor="start" xml:space="preserve">Lab P-384 Root CA</text>
+  <rect x="496" y="128" width="284" height="30" rx="4" fill="#FFFFFF" stroke="#8250DF" stroke-width="1.5"/>
+  <rect x="714" y="133" width="66.38400000000001" height="21" rx="10.5" fill="#FBEFFF" stroke="#8250DF" stroke-width="1"/>
+  <text x="747.192" y="149" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8250DF" text-anchor="middle" xml:space="preserve">step 8</text>
+  <text x="506" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="bold" fill="#8250DF" text-anchor="start" xml:space="preserve">ISRG Root X2</text>
+  <text x="506" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">DigiCert Global Root G2</text>
+  <text x="506" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">...</text>
+  <text x="638" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#59636E" text-anchor="middle" xml:space="preserve">about 150 root CAs in all</text>
+</svg>
