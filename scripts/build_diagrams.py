@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from svg import Diagram, COL, INK, MUTED, WARNINGS, est  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LAB1 = os.path.join(ROOT, "labs/01-browser-pq-check/images")
 LAB2 = os.path.join(ROOT, "labs/02-quantum-safe-connections/images")
 LAB3 = os.path.join(ROOT, "labs/03-nsa-advisory-tabletop/images")
 LAB4 = os.path.join(ROOT, "labs/04-find-p256-ca-certificates/images")
@@ -41,6 +42,115 @@ def stage_flow(name, folder, title, desc, stages, width=820):
         if i < n - 1:
             d.arrow(x + bw + 3, 90, x + bw + gap - 3, 90, "blue")
     done(d, folder)
+
+
+# ==================================================================== LAB 1
+def lab1():
+    # 1. harvest now, decrypt later
+    d = Diagram("harvest-now-decrypt-later", 820, 330, "Harvest now, decrypt later",
+                "Today, an attacker records your encrypted traffic, even though they can't read it yet, and stores it. "
+                "Years later, once a large quantum computer exists, they break the classical key exchange and read it. "
+                "A post-quantum key exchange used today stops this, because the recording stays unreadable.")
+    d.text(30, 36, "TODAY", size=14, weight="bold", colour=MUTED)
+    d.text(790, 36, "LATER (once a large quantum computer exists)", size=14, weight="bold", colour=MUTED, anchor="end")
+    d.box(30, 52, 190, 70, ["You", "visit a website"], "blue")
+    d.box(270, 52, 220, 70, ["Attacker", "records the traffic"], "red")
+    d.box(560, 52, 230, 70, ["Quantum computer", "breaks the key exchange"], "purple")
+    d.arrow(220, 87, 268, 87, "grey")
+    d.arrow(490, 87, 558, 87, "red", dash=True)
+    d.text(524, 76, "stores it", size=12.5, colour="red", anchor="middle", italic=True)
+    d.rect(30, 150, 760, 64, "red")
+    d.rich(410, 178, [("Classical key exchange (e.g. ", None, False), ("X25519", None, True), ("): ", None, False),
+                      ("the recording can be read later.", "red", True)], size=15, anchor="middle")
+    d.text(410, 200, "Your data from today is exposed years from now.", size=13.5, colour=MUTED, anchor="middle")
+    d.rect(30, 228, 760, 64, "green")
+    d.rich(410, 256, [("Post-quantum key exchange (", None, False), ("X25519MLKEM768", None, True), ("): ", None, False),
+                      ("the recording stays unreadable.", "green", True)], size=15, anchor="middle")
+    d.text(410, 278, "That's what this lab checks for.", size=13.5, colour=MUTED, anchor="middle")
+    done(d, LAB1)
+
+    # 2. hybrid
+    d = Diagram("hybrid", 820, 210, "X25519MLKEM768 is X25519 plus ML-KEM-768",
+                "The hybrid X25519MLKEM768 runs two key exchanges side by side: X25519, classical and well tested, "
+                "and ML-KEM-768, post-quantum. An attacker has to break both to read the traffic.")
+    d.box(30, 40, 200, 100, ["X25519", "classical,", "well tested"], "grey")
+    d.text(262, 100, "+", size=34, anchor="middle", weight="bold", colour=MUTED)
+    d.box(295, 40, 200, 100, ["ML-KEM-768", "post-quantum,", "new standard"], "green")
+    d.text(527, 100, "=", size=34, anchor="middle", weight="bold", colour=MUTED)
+    d.box(560, 40, 230, 100, ["X25519MLKEM768", "the hybrid you'll", "look for in this lab"], "blue")
+    d.text(410, 182, "An attacker has to break BOTH to read the traffic.", size=15, weight="bold", anchor="middle")
+    done(d, LAB1)
+
+    # 3. where to click (schematic of DevTools)
+    d = Diagram("where-to-look", 820, 400, "Where to look in Chrome or Edge DevTools (simplified sketch)",
+                "Step 2, press F12 (Mac: Cmd+Option+I). Step 3, open the Security panel; it may be called Privacy and security, "
+                "or be hidden behind the more-tabs arrow. Step 4, under Main origin, click the website's address. "
+                "Step 5, in the Connection section, read Protocol and Key exchange. X25519MLKEM768 means post-quantum.")
+    d.rect(30, 20, 760, 340, "grey", rx=8, fill="#FFFFFF")
+    # tab bar
+    d.rect(30, 20, 760, 40, "grey", rx=8)
+    tabs = [("Elements", False), ("Console", False), ("Network", False), ("Security", True), ("»", False)]
+    x = 46
+    for name, on in tabs:
+        w = len(name) * 8.5 + 22
+        if on:
+            d.rect(x - 6, 26, w, 28, "blue", rx=5)
+        d.text(x + w / 2 - 6, 46, name, size=13.5, weight="bold" if on else "normal",
+               colour="blue" if on else MUTED, anchor="middle")
+        x += w + 6
+    d.number(x + 160, 40, 3)
+    d.text(x + 180, 45, "Security panel", size=13.5, weight="bold", colour="blue")
+    # left list
+    d.line(250, 60, 250, 360, "grey", sw=1)
+    d.text(46, 90, "Overview", size=13.5, colour=MUTED)
+    d.text(46, 122, "Main origin", size=12.5, weight="bold", colour=MUTED)
+    d.rect(40, 132, 180, 30, "blue", rx=4)
+    d.text(50, 152, "https://www.google.com", size=12.5, mono=True, colour="blue", fit=166)
+    d.number(235, 147, 4)
+    d.text(46, 210, "Other origins", size=12.5, weight="bold", colour=MUTED)
+    d.text(46, 236, "...", size=13.5, colour=MUTED)
+    # connection section
+    d.text(272, 96, "Connection", size=16, weight="bold")
+    d.text(272, 118, "secure connection settings", size=13, colour=MUTED)
+    rows = [("Protocol", "TLS 1.3", None), ("Key exchange", "X25519MLKEM768", "green"), ("Cipher", "AES_128_GCM", None)]
+    for i, (k, v, c) in enumerate(rows):
+        y = 156 + i * 40
+        if c:
+            d.rect(264, y - 24, 500, 36, c, rx=5)
+        d.text(280, y, k, size=14, colour=MUTED)
+        d.text(430, y, v, size=14.5, mono=True, weight="bold" if c else "normal", colour=c)
+    d.number(776, 176, 5, "green")
+    d.text(272, 296, "Blank? Press F5 to reload with DevTools open, then click the address again.", size=13, colour=MUTED, fit=560)
+    d.number(44, 381, 2)
+    d.rich(66, 386, [("Press ", None, False), ("F12", None, True), (" (Mac: ", None, False),
+                     ("Cmd + Option + I", None, True), (") to open DevTools. Panel names vary by browser version.", None, False)],
+           size=13.5)
+    done(d, LAB1)
+
+    # 4. reading the result
+    d = Diagram("reading-the-result", 820, 300, "Is this connection post-quantum?",
+                "First check the protocol. TLS 1.2 means no: it has no standard post-quantum key exchange. If it is TLS 1.3, "
+                "check the key exchange. If it contains MLKEM (X25519MLKEM768, or mlkem768x25519 in Firefox), the answer is yes. "
+                "If it is X25519, P-256, P-384 or secp256r1, the answer is no: classical only.")
+    d.box(30, 110, 170, 70, ["Protocol?"], "grey")
+    d.arrow(200, 130, 268, 62, "red")
+    d.arrow(200, 160, 268, 222, "grey")
+    d.text(222, 88, "TLS 1.2", size=13, weight="bold", colour="red", anchor="end")
+    d.text(222, 210, "TLS 1.3", size=13, weight="bold", colour=MUTED, anchor="end")
+    d.rect(270, 30, 520, 60, "red")
+    d.text(290, 56, "NO", size=15, weight="bold", colour="red")
+    d.text(340, 56, "TLS 1.2 has no standard post-quantum key exchange.", size=14, fit=440)
+    d.text(340, 77, "Upgrading to TLS 1.3 comes first.", size=13, colour=MUTED)
+    d.box(270, 190, 170, 70, ["Key exchange?"], "grey")
+    d.arrow(440, 210, 500, 170, "green")
+    d.arrow(440, 240, 500, 262, "red")
+    d.rect(502, 132, 288, 70, "green")
+    d.text(518, 158, "YES: contains MLKEM", size=14.5, weight="bold", colour="green")
+    d.text(518, 182, "X25519MLKEM768 / mlkem768x25519", size=12.5, mono=True, fit=264)
+    d.rect(502, 222, 288, 64, "red")
+    d.text(518, 248, "NO: classical only", size=14.5, weight="bold", colour="red")
+    d.text(518, 272, "X25519, P-256, P-384, secp256r1", size=12.5, mono=True, fit=264)
+    done(d, LAB1)
 
 
 # ==================================================================== LAB 2
@@ -474,11 +584,11 @@ def lab4():
         for txt, c, l1, l2, w in chips_:
             d.rect(x, y, w, 40, c, rx=6)
             d.text(x + w / 2, y + 26, txt, size=14.5, mono=True, weight="bold", colour=c, anchor="middle", fit=w - 8)
-            lx, anc = (x, "start") if w < 100 else (x + w / 2, "middle")
+            lx, align = (x, "start") if w < 100 else (x + w / 2, "middle")
             if l1:
-                d.text(lx, y + 60, l1, size=13.5, weight="bold", colour=c, anchor=anc)
+                d.text(lx, y + 60, l1, size=13.5, weight="bold", colour=c, anchor=align)
             if l2:
-                d.text(lx, y + 79, l2, size=13, colour=MUTED, anchor=anc)
+                d.text(lx, y + 79, l2, size=13, colour=MUTED, anchor=align)
             x += w + 8
 
     chips(20, [("0", "grey", "position in the chain", "0 = leaf, 1 = intermediate", 50),
@@ -673,7 +783,7 @@ def lab5():
 
 # ==================================================================== main
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["2", "3", "4", "5"]
+    which = sys.argv[1:] or ["1", "2", "3", "4", "5"]
     for w in which:
         globals()["lab" + w]()
     for p in BUILT:

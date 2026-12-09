@@ -81,7 +81,7 @@ scripts/          test_labs.sh (end-to-end test), spreadsheet build and check sc
 ## For maintainers
 
 - `scripts/test_labs.sh` builds the environment and runs Labs 2, 4 and 5 and bonus labs B2–B4, checking 33 key results. It runs in GitHub Actions on every push and weekly.
-- `scripts/build_diagrams.py` draws the SVG diagrams in Labs 2–5 (into each lab's `images/` folder). Edit the drawing code and re-run it; don't edit the SVG files by hand.
+- `scripts/build_diagrams.py` draws the SVG diagrams in Labs 1–5 (into each lab's `images/` folder). Edit the drawing code and re-run it; don't edit the SVG files by hand.
 - `scripts/build_spreadsheets.py` regenerates the Lab 6 and capstone spreadsheets. `scripts/check_spreadsheets.py` recalculates their formulas with an independent engine.
 - Versions are pinned: the base image by digest, Debian packages via snapshot.debian.org (`SNAPSHOT=20261205T000000Z`), and Python packages in `environment/requirements-toolbox.txt`. To update, change the pins, run `scripts/test_labs.sh`, re-capture any output that changed, and update the "Last verified" dates.
 

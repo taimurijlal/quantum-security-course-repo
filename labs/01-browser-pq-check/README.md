@@ -14,6 +14,8 @@ Use your browser's developer tools to see whether a website's connection uses po
 
 "Harvest now, decrypt later" means attackers can record encrypted traffic today and decrypt it once a large quantum computer exists. A hybrid key exchange such as `X25519MLKEM768` protects that traffic now. This lab links to the course module *Post-Quantum Cryptography → Hybrid In Practice: X25519MLKEM768*.
 
+![Harvest now, decrypt later. Today, an attacker records your encrypted traffic, even though they can't read it yet, and stores it. Years later, once a large quantum computer exists, they break the classical key exchange and read it. A post-quantum key exchange used today stops this, because the recording stays unreadable.](images/harvest-now-decrypt-later.svg)
+
 ## Before you start
 
 - Google Chrome or Microsoft Edge, version 131 or later. (Firefox instructions are below.)
@@ -26,9 +28,15 @@ Use your browser's developer tools to see whether a website's connection uses po
 - **Key exchange**: how your browser and the website agree on a secret key. This is the part a quantum computer could break later.
 - **X25519MLKEM768**: a *hybrid* key exchange. It combines a classical method (X25519) with a post-quantum one (ML-KEM-768). An attacker has to break both.
 
+![X25519MLKEM768 is X25519 plus ML-KEM-768. The hybrid X25519MLKEM768 runs two key exchanges side by side: X25519, classical and well tested, and ML-KEM-768, post-quantum. An attacker has to break both to read the traffic.](images/hybrid.svg)
+
 ## Steps
 
 ### Chrome or Edge
+
+Here's what you're looking for. The numbers in circles match steps 2 to 5 below.
+
+![Where to look in Chrome or Edge DevTools (simplified sketch). Step 2, press F12 (Mac: Cmd+Option+I). Step 3, open the Security panel; it may be called Privacy and security, or be hidden behind the more-tabs arrow. Step 4, under Main origin, click the website's address. Step 5, in the Connection section, read Protocol and Key exchange. X25519MLKEM768 means post-quantum.](images/where-to-look.svg)
 
 1. Open the website you want to check, for example `https://www.google.com`.
 2. Press **F12** (on a Mac: **Cmd + Option + I**) to open Developer Tools.
@@ -74,6 +82,8 @@ On a site that doesn't, the key exchange is classical, for example `X25519` or `
 > **Verification note.** This lab uses the browser's DevTools, so a script can't capture its output. The wording above is the format Chrome is documented to show. It still needs to be confirmed against a real screenshot (see the `[SCREENSHOT]` placeholders). The panel layout changes between versions, so look for the key exchange name, not a fixed position on screen.
 
 ## What it means
+
+![Is this connection post-quantum? First check the protocol. TLS 1.2 means no: it has no standard post-quantum key exchange. If it is TLS 1.3, check the key exchange. If it contains MLKEM (X25519MLKEM768, or mlkem768x25519 in Firefox), the answer is yes. If it is X25519, P-256, P-384 or secp256r1, the answer is no: classical only.](images/reading-the-result.svg)
 
 | You see | Post-quantum? | Meaning |
 |---|---|---|

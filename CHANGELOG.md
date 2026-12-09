@@ -10,6 +10,8 @@ Learners said the text diagrams in Labs 2–5 were hard to read and looked diffe
 
 The steps, commands and expected output are unchanged. `scripts/test_labs.sh` still passes all 33 checks.
 
+**Lab 1** (added the same day) now has four new diagrams: harvest now, decrypt later; how the hybrid X25519MLKEM768 is made; a simplified sketch of where to look in DevTools, numbered to match steps 2 to 5; and how to read the result. The `[SCREENSHOT]` placeholders stay until real screenshots are taken.
+
 ## 2027.3 – 7 December 2026: Labs 2, 3, 4 and 5 in plain language
 
 **Labs 3, 4 and 5** now get the same treatment as Lab 2 (below):

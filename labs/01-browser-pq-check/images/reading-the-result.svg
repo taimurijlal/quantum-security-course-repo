@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-labelledby="t d">
+  <title id="t">Is this connection post-quantum?</title>
+  <desc id="d">First check the protocol. TLS 1.2 means no: it has no standard post-quantum key exchange. If it is TLS 1.3, check the key exchange. If it contains MLKEM (X25519MLKEM768, or mlkem768x25519 in Firefox), the answer is yes. If it is X25519, P-256, P-384 or secp256r1, the answer is no: classical only.</desc>
+  <defs><marker id="e-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A7F37"/></marker><marker id="s-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A7F37"/></marker><marker id="e-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker><marker id="s-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818B98"/></marker><marker id="e-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#CF222E"/></marker><marker id="s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#CF222E"/></marker></defs>
+  <rect x="0.75" y="0.75" width="818.5" height="298.5" rx="12" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.5"/>
+  <rect x="30" y="110" width="170" height="70" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="115.0" y="150.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">Protocol?</text>
+  <line x1="200" y1="130" x2="268" y2="62" stroke="#CF222E" stroke-width="2" marker-end="url(#e-red)"/>
+  <line x1="200" y1="160" x2="268" y2="222" stroke="#818B98" stroke-width="2" marker-end="url(#e-grey)"/>
+  <text x="222" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#CF222E" text-anchor="end" xml:space="preserve">TLS 1.2</text>
+  <text x="222" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#59636E" text-anchor="end" xml:space="preserve">TLS 1.3</text>
+  <rect x="270" y="30" width="520" height="60" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="290" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">NO</text>
+  <text x="340" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">TLS 1.2 has no standard post-quantum key exchange.</text>
+  <text x="340" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#59636E" text-anchor="start" xml:space="preserve">Upgrading to TLS 1.3 comes first.</text>
+  <rect x="270" y="190" width="170" height="70" rx="8" fill="#F6F8FA" stroke="#818B98" stroke-width="1.5"/>
+  <text x="355.0" y="230.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#59636E" text-anchor="middle" xml:space="preserve">Key exchange?</text>
+  <line x1="440" y1="210" x2="500" y2="170" stroke="#1A7F37" stroke-width="2" marker-end="url(#e-green)"/>
+  <line x1="440" y1="240" x2="500" y2="262" stroke="#CF222E" stroke-width="2" marker-end="url(#e-red)"/>
+  <rect x="502" y="132" width="288" height="70" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+  <text x="518" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1A7F37" text-anchor="start" xml:space="preserve">YES: contains MLKEM</text>
+  <text x="518" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">X25519MLKEM768 / mlkem768x25519</text>
+  <rect x="502" y="222" width="288" height="64" rx="8" fill="#FFEBE9" stroke="#CF222E" stroke-width="1.5"/>
+  <text x="518" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#CF222E" text-anchor="start" xml:space="preserve">NO: classical only</text>
+  <text x="518" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="normal" fill="#1F2328" text-anchor="start" xml:space="preserve">X25519, P-256, P-384, secp256r1</text>
+</svg>
