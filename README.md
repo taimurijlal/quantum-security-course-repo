@@ -1,8 +1,6 @@
 # Quantum Security Labs
 
-Hands-on labs for the Udemy course **Quantum Computing Security and Risk Masterclass (2027 edition)**.
-
-> **Last verified: 6 December 2026.** Every command-line lab was run end to end, and every "Expected output" block was captured from a real run. See [CHANGELOG.md](CHANGELOG.md) for what's changed.
+Hands-on labs for the Udemy course **[Quantum Computing Security and Risk Masterclass (2027 edition)](https://www.udemy.com/course/quantum-computing-risk-and-security-masterclass/?referralCode=14A9105D498E620ED4F9)**.
 
 These labs are written for security, risk and GRC professionals. **You don't need to be able to code.** Tracks 1 and 2 use copy-paste steps, and each step explains *why* you're doing it.
 
@@ -84,6 +82,10 @@ scripts/          test_labs.sh (end-to-end test), spreadsheet build and check sc
 - `scripts/build_diagrams.py` draws the SVG diagrams in Labs 1–5 (into each lab's `images/` folder). Edit the drawing code and re-run it; don't edit the SVG files by hand.
 - `scripts/build_spreadsheets.py` regenerates the Lab 6 and capstone spreadsheets. `scripts/check_spreadsheets.py` recalculates their formulas with an independent engine.
 - Versions are pinned: the base image by digest, Debian packages via snapshot.debian.org (`SNAPSHOT=20261205T000000Z`), and Python packages in `environment/requirements-toolbox.txt`. To update, change the pins, run `scripts/test_labs.sh`, re-capture any output that changed, and update the "Last verified" dates.
+
+## Last verified
+
+**6 December 2026.** Every command-line lab was run end to end, and every "Expected output" block was captured from a real run. See [CHANGELOG.md](CHANGELOG.md) for what's changed.
 
 ## Licence
 
